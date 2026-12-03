@@ -21,6 +21,10 @@
 
 A four-quadrant model of the self, plus four "composite selves" that pair the quadrants up. It does not type or score anyone; it supplies a coordinate system for one question: **which world did this behaviour grow out of?**
 
+![The four-quadrant model](assets/quadrants.jpg)
+
+The horizontal axis runs along consciousness (subjective world / chaotic world), the vertical axis along existence (real world / shadow world). The four composite selves sit on the axes: each is the joint product of two adjacent quadrants.
+
 ### Two axes → four worlds
 
 - **Horizontal · individual / consciousness**: subjective world (reflection, plans, narrative) ↔ chaotic world (instinct, archetype, bodily sensation)
@@ -43,6 +47,10 @@ A four-quadrant model of the self, plus four "composite selves" that pair the qu
 | social self | presented + blind | belonging |
 | secret self | shadow + sleeping | safety and defence |
 | void self | blind + sleeping | **existential fear** (the bottom-most drive) |
+
+The matrix view puts all four worlds, four basic selves and four composite selves in one table:
+
+![Framework matrix](assets/framework-matrix.png)
 
 ### Dynamics
 
@@ -159,6 +167,7 @@ Beyond ~60% of those numbers, read in passes: `--stride` to lower density, or fa
 
 ```
 SKILL.md                      # the skill file agents read
+assets/                       # two model diagrams used by the README
 references/theory.md          # four worlds, four basic selves, four composite selves, 12 transformations
 references/modes.md           # three modes: self / other / group (interaction)
 references/reading-protocol.md# capacity, chronological passes, ledger, anti-patterns
