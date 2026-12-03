@@ -1,7 +1,7 @@
-# 四象限心智模型分析 Skill
+# 心智模型分析 Skill
 
-> 把聊天记录、日记、自述变成一份基于「心智四象限」的心理结构分析。
-> An agent skill for psychological-structure analysis, built on a four-quadrant mental-model framework.
+> 把聊天记录、日记、自述变成一份心智模型视角下的心理结构分析。
+> An agent skill for psychological-structure analysis through a mental-model framework.
 
 适用于任何能读写文件、能跑 shell 的 agent（DeepSeek Harness / Claude Code / Codex CLI / Cursor / Cline）。
 
@@ -29,7 +29,7 @@
 
 ```bash
 git clone https://github.com/cq-cq2333/mental-model-report.git \
-  ~/.dsh/skills/four-quadrant-mental-model
+  ~/.dsh/skills/mental-model-analysis
 ```
 
 ### Claude Code / Codex CLI / Cursor / Cline
@@ -88,7 +88,7 @@ scan（看清材料形状）
   ↓
 时间线表告诉你「什么时候变了」；证据表告诉你「凭什么这么说」
   ↓
-按四象限归类 → 找张力 → 定失衡类型 → 写报告（结构自定）
+按象限归类 → 找张力 → 定失衡类型 → 写报告（结构自定）
 ```
 
 **台账是唯一的记忆**：写盘之后允许忘掉原文；没进台账的证据不许进报告。
