@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+from collections import Counter
 from pathlib import Path
 
 TEXT_EXT = {".txt", ".md", ".csv", ".tsv", ".log", ".json", ".jsonl", ".html", ".htm", ".srt", ".py"}
@@ -300,6 +301,53 @@ def cmd_chunk(args, out: Out) -> None:
         out(f"\n[未完] 下一块：--start {nxt + 1} --count {count}" + (f" --stride {stride}" if stride > 1 else ""))
 
 
+def extract_speakers(lines: list[str]) -> list[str]:
+    """按「时间 说话人: 内容」提取说话人序列；识别不了的行跳过。"""
+    seq = []
+    for ln in lines:
+        body = TS_PREFIX_RE.sub("", ln).strip()
+        m = SPEAKER_RE.match(body)
+        if m and 1 <= len(m.group(1)) <= 12:
+            seq.append(m.group(1))
+    return seq
+
+
+def cmd_network(args, out: Out) -> None:
+    """群聊互动强度：相邻发言对 + 每人的首要对话对象。"""
+    f = Path(args.file)
+    text, enc = read_text(f)
+    seq = extract_speakers(split_lines(text))
+    if len(seq) < 3:
+        raise SystemExit("识别到的说话人序列太短；先确认「姓名: 内容」格式。")
+
+    pairs: Counter = Counter()
+    for a, b in zip(seq, seq[1:]):
+        if a != b:
+            pairs[tuple(sorted((a, b)))] += 1
+    total = sum(pairs.values()) or 1
+
+    out(f"# {f.name} | {len(seq):,} 条识别消息 | {len(set(seq))} 位说话人 | {enc}")
+
+    out("\n## 相邻发言对（近似互动强度，非严格回复关系）")
+    for (a, b), c in pairs.most_common(args.top):
+        bar = "█" * min(20, max(1, round(c / pairs.most_common(1)[0][1] * 20)))
+        out(f"  {a} ↔ {b:<10} {c:>5} 次 {c / total * 100:5.1f}%  {bar}")
+
+    strength: Counter = Counter()
+    best: dict[str, tuple[str, int]] = {}
+    for (a, b), c in pairs.items():
+        strength[a] += c
+        strength[b] += c
+        for x, y in ((a, b), (b, a)):
+            if x not in best or c > best[x][1]:
+                best[x] = (y, c)
+
+    out("\n## 每人的首要对话对象")
+    for name, _ in strength.most_common(args.top):
+        partner, c = best.get(name, ("-", 0))
+        out(f"  {name:<12} → {partner:<10} {c:>5} 次（总相邻 {strength[name]}）")
+
+
 def cmd_stats(args, out: Out) -> None:
     f = Path(args.file)
     text, enc = read_text(f)
@@ -397,6 +445,11 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("file")
     p.add_argument("--top", type=int, default=15)
     p.set_defaults(func=cmd_stats)
+
+    p = sub.add_parser("network", help="群聊互动强度：相邻发言对 / 首要对话对象")
+    p.add_argument("file")
+    p.add_argument("--top", type=int, default=12)
+    p.set_defaults(func=cmd_network)
 
     p = sub.add_parser("outline", help="结构大纲")
     p.add_argument("file")

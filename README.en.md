@@ -17,6 +17,59 @@
 
 ---
 
+## The framework
+
+A four-quadrant model of the self, plus four "composite selves" that pair the quadrants up. It does not type or score anyone; it supplies a coordinate system for one question: **which world did this behaviour grow out of?**
+
+### Two axes → four worlds
+
+- **Horizontal · individual / consciousness**: subjective world (reflection, plans, narrative) ↔ chaotic world (instinct, archetype, bodily sensation)
+- **Vertical · collective / existence**: real world (public interaction, being judged) ↔ shadow world (solitude, intimates, what you would not disclose)
+
+### Four basic selves
+
+| Q | Name | Worlds | One line |
+|---|---|---|---|
+| Q1 | presented self | subjective × real | The self confirmed in interaction — genuinely real, but only a part |
+| Q2 | blind self | chaotic × real | Automatic programs you do not notice, visible to others |
+| Q3 | shadow self | shadow × subjective | Known but withheld; closer to "who you are" than the surface |
+| Q4 | sleeping self | chaotic × shadow | Archetype and image, deepest layer; the unmanifested, and the largest room to grow |
+
+### Four composite selves
+
+| Composite | Made of | Core drive |
+|---|---|---|
+| self | presented + shadow | meaning and identity |
+| social self | presented + blind | belonging |
+| secret self | shadow + sleeping | safety and defence |
+| void self | blind + sleeping | **existential fear** (the bottom-most drive) |
+
+### Dynamics
+
+The quadrants keep transforming into each other — repression (presented → shadow), denial (shadow → blind), internalising feedback (blind → presented), emergence (sleeping → presented), deepening repression (shadow → sleeping) and seven more directions. When the traffic is lopsided you get one of four patterns: over-extended presented self (people-pleasing, false self), inflated shadow (rumination, depressive direction), oversized blind self (constant conflict, low empathy), or a ruling sleeping self (driven by impulse, repeating mistakes).
+
+Full definitions — 12 transformations, four imbalances, field comparison table — in [`references/theory.md`](references/theory.md).
+
+---
+
+## Three modes
+
+| Mode | Object | Data | Voice | Focus |
+|---|---|---|---|---|
+| **A · self** | you | self-accounts, diaries, conversations | second person | what can actually change |
+| **B · other** | one person | private chat + third-party accounts | third person | structural diagnosis |
+| **C · group** | a group / a web of relationships | group chat (+ private chat for contrast) | third person, several people | interaction structure and relational dynamics |
+
+**Self**: the interesting material is not what is said but *how* — where the account stalls, skips, changes key; which events get told three times and which never come up. It has to end at a loop that can be interrupted.
+
+**Other**: read the private chat chronologically first, then the third-party accounts separately, then build a "how they see themselves vs how others see them" table. The bigger the gap, the bigger the blind self.
+
+**Group**: the unit of analysis is the **relationship**, not the person. Build three tables — members (`stats`), interaction (`network`: adjacent-speaker pairs and each person's primary counterpart), topics (manual) — then identify roles (centre / edge / mediator / agitator / information source), then examine dyads, then compare the same person across group chat, another group, and private chat.
+
+Details, including role signatures, dyad analysis and privacy handling: [`references/modes.md`](references/modes.md).
+
+---
+
 ## What it is / is not
 
 **Is**: a reading protocol (`references/reading-protocol.md`), a model definition (`references/theory.md`), two dependency-free scripts (bounded reading, docx conversion), and a writing quality bar.
@@ -68,6 +121,7 @@ python scripts/corpus.py chunk 素材/alex/chat.txt --from 2025-11-01 --to 2025-
 | `sample` | evenly spaced samples across a whole file |
 | `search` | keyword hits with context (a gap-filling tool, not the main read path) |
 | `stats` | speaker counts, date span, message-length distribution |
+| `network` | group interaction: adjacent-speaker pairs, each person's primary counterpart |
 | `outline` | markdown headings or date separators |
 | `docx2txt.py` | docx → markdown, merged-cell tables handled |
 
@@ -106,11 +160,12 @@ Beyond ~60% of those numbers, read in passes: `--stride` to lower density, or fa
 ```
 SKILL.md                      # the skill file agents read
 references/theory.md          # four worlds, four basic selves, four composite selves, 12 transformations
+references/modes.md           # three modes: self / other / group (interaction)
 references/reading-protocol.md# capacity, chronological passes, ledger, anti-patterns
 references/example-structures.md # two historical layouts (optional, not prescribed)
 scripts/corpus.py             # scan / chunk / sample / search / stats / outline
 scripts/docx2txt.py           # docx -> markdown
-examples/                     # fictional corpus, ledger, excerpt
+examples/                     # fictional private chat + group chat, ledger, excerpt
 ```
 
 ---

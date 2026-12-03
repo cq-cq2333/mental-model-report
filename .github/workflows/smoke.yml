@@ -1,4 +1,4 @@
-﻿name: smoke
+name: smoke
 
 on:
   push:
@@ -37,6 +37,11 @@ jobs:
 
       - name: stats
         run: python scripts/corpus.py stats examples/样例语料.txt
+
+      - name: network (group chat)
+        run: |
+          python scripts/corpus.py stats examples/群聊样例.txt --top 5
+          python scripts/corpus.py network examples/群聊样例.txt --top 6
 
       - name: outline
         run: python scripts/corpus.py outline examples/分析节选.md --max 5
