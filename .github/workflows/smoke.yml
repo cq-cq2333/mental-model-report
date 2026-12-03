@@ -1,0 +1,76 @@
+name: smoke
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  corpus:
+    name: corpus.py · py${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: scan examples
+        run: python scripts/corpus.py scan examples --max-files 5
+
+      - name: chunk by date range
+        run: python scripts/corpus.py chunk examples/样例语料.txt --from 2025-11-01 --to 2025-12-31 --count 3
+
+      - name: chunk with stride
+        run: python scripts/corpus.py chunk examples/样例语料.txt --start 1 --count 5 --stride 3
+
+      - name: search
+        run: python scripts/corpus.py search examples/样例语料.txt -q "睡不着|我妈" -w 1 -m 3
+
+      - name: sample
+        run: python scripts/corpus.py sample examples/样例语料.txt -k 3 --span 2
+
+      - name: stats
+        run: python scripts/corpus.py stats examples/样例语料.txt
+
+      - name: outline
+        run: python scripts/corpus.py outline examples/分析节选.md --max 5
+
+      - name: budget truncation does not crash
+        run: python scripts/corpus.py --budget 300 search examples/样例语料.txt -q "我" -m 50
+
+  docx:
+    name: docx2txt.py · py3.12
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install python-docx
+
+      - name: build a fixture
+        run: |
+          python - <<'PY'
+          from docx import Document
+          d = Document()
+          d.add_heading("数据来源说明", level=1)
+          p = d.add_paragraph("样例段落，用于验证提取。")
+          t = d.add_table(rows=2, cols=2)
+          t.cell(0, 0).text = "维度"
+          t.cell(0, 1).text = "证据"
+          t.cell(1, 0).text = "智力"
+          t.cell(1, 1).text = "原句引用"
+          d.save("fixture.docx")
+          PY
+
+      - name: convert
+        run: |
+          python scripts/docx2txt.py fixture.docx --stdout | tee out.md
+          grep -q "样例段落" out.md
+          grep -q "原句引用" out.md

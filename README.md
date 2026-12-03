@@ -1,7 +1,11 @@
 # 心智模型分析 Skill
 
+[English](README.en.md) | **简体中文**
+
 > 把聊天记录、日记、自述变成一份心智模型视角下的心理结构分析。
 > An agent skill for psychological-structure analysis through a mental-model framework.
+
+![smoke](https://github.com/cq-cq2333/mental-model-report/actions/workflows/smoke.yml/badge.svg)
 
 适用于任何能读写文件、能跑 shell 的 agent（DeepSeek Harness / Claude Code / Codex CLI / Cursor / Cline）。
 
