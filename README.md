@@ -107,6 +107,21 @@ git clone https://github.com/cq-cq2333/mental-model-report.git \
 
 ---
 
+## 配套：先把聊天记录导出来
+
+本 skill 只管"读和分析"，不管从微信里取数据。导出这一步推荐搭配下面两个工具，任选其一：
+
+| 工具 | 说明 | 适合 |
+|---|---|---|
+| [wechat-history-skill](https://github.com/cq-cq2333/wechat-history-skill) | 只读的微信 4.x 读取 skill：自动取密钥、解密 SQLCipher、按会话 / 历史 / 搜索返回 JSON | 已经在用 agent，想让 agent 自己去读、自己导出 |
+| [WeChatDataAnalysis](https://github.com/LifeArchiveProject/WeChatDataAnalysis) | 微信 4.x 数据库解密与分析：实时更新、聊天记录与朋友圈导出、年度总结 | 想先在本地把记录批量导成文件，再交给分析 |
+
+导出格式建议：**每行「时间 说话人: 内容」的 txt 或 csv**——`corpus.py stats` / `network` 就是按这个格式识别说话人的。docx 导出也没问题，先用 `scripts/docx2txt.py` 转一次。
+
+隐私：这两个工具都在本地解密，数据不出机器；但解密后的明文同样敏感——分析完清理中间文件，公开报告前脱敏。
+
+---
+
 ## 快速开始
 
 ```bash
@@ -181,6 +196,7 @@ scan（看清材料形状）
 ```
 .
 ├─ SKILL.md                    # 技能主文件（agent 读这个）
+├─ CHANGELOG.md                # 版本记录
 ├─ assets/                     # 两张模型图（README 引用）
 ├─ references/
 │  ├─ theory.md                # 模型定义：四世界 / 四基础我 / 四复合我 / 12 条转化

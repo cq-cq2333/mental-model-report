@@ -101,6 +101,21 @@ No third-party dependencies — standard library only.
 
 ---
 
+## Getting the material out of WeChat
+
+This skill reads and analyses — it does not extract data from WeChat. Two compatible exporters:
+
+| Tool | What it does | Best for |
+|---|---|---|
+| [wechat-history-skill](https://github.com/cq-cq2333/wechat-history-skill) | Read-only WeChat 4.x access for agents: key recovery, SQLCipher decryption, sessions / history / search as JSON | an agent that fetches the data itself |
+| [WeChatDataAnalysis](https://github.com/LifeArchiveProject/WeChatDataAnalysis) | WeChat 4.x database decryption and analysis: live updates, chat and Moments export, annual reports | bulk-exporting records to files first |
+
+Preferred shape: **one line per message, `time speaker: content`** as txt or csv — that is what `stats` and `network` parse. docx works too after `docx2txt.py`.
+
+Privacy: both tools decrypt locally, nothing leaves the machine — but the plaintext is sensitive. Clean up intermediate files and anonymise before sharing any report.
+
+---
+
 ## Quick start
 
 ```bash
@@ -167,6 +182,7 @@ Beyond ~60% of those numbers, read in passes: `--stride` to lower density, or fa
 
 ```
 SKILL.md                      # the skill file agents read
+CHANGELOG.md                  # release history
 assets/                       # two model diagrams used by the README
 references/theory.md          # four worlds, four basic selves, four composite selves, 12 transformations
 references/modes.md           # three modes: self / other / group (interaction)
