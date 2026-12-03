@@ -28,7 +28,7 @@
 ### DeepSeek Harness
 
 ```bash
-git clone https://github.com/<you>/four-quadrant-mental-model.git \
+git clone https://github.com/cq-cq2333/mental-model-report.git \
   ~/.dsh/skills/four-quadrant-mental-model
 ```
 
