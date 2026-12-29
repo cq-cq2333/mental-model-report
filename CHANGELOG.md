@@ -1,5 +1,17 @@
 # Changelog
 
+## v0.4.2 — 2026-12-29
+
+### Added
+
+- `SKILL.md` 顶部新增「使用手册」：references 阅读顺序表、最短阅读路径、主 agent / 子 agent 各自读什么、必交文件与不适用边界。
+
+### Changed
+
+- 将 `references/reading-protocol.md` 独有内容并入 `references/full-coverage.md`：容量参考表、单次工具输出预算、阶段状态示例、抽样模式停止条件、反模式清单；删除重复的 `reading-protocol.md`。
+- `full-coverage.md` 第一节改为「四个词」并补「单次通读」一行，与 SKILL / 口径统一。
+- SKILL、CHANGELOG、中英文 README 的引用路径同步；references 核心文档从 6 份减到 5 份（theory / analysis-template / scope-confirmation / full-coverage / modes），`source/` 只作原文档案。
+
 ## v0.4.1 — 2026-12-29
 
 ### Changed

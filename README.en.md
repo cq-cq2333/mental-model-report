@@ -82,7 +82,7 @@ Details, including role signatures, dyad analysis and privacy handling: [`refere
 
 ## What it is / is not
 
-**Is**: a reading protocol (`references/reading-protocol.md`), a pre-analysis confirmation and definitions step (`references/scope-confirmation.md`), a full-coverage method and coverage ledger (`references/full-coverage.md`), a model definition (`references/theory.md`), a required analysis template (`references/analysis-template.md`), dependency-free scripts (`corpus.py`, `coverage.py`, `jsonl_chat.py`, `docx2txt.py`), and a writing quality bar.
+**Is**: a pre-analysis confirmation and definitions step (`references/scope-confirmation.md`), a full-coverage reading protocol and coverage ledger (`references/full-coverage.md`), a model definition (`references/theory.md`), a required analysis template (`references/analysis-template.md`), dependency-free scripts (`corpus.py`, `coverage.py`, `jsonl_chat.py`, `docx2txt.py`), and a writing quality bar.
 
 **Is not**: a diagnostic tool. It never emits personality-disorder labels and does not replace a clinician. Get consent before analysing someone else's messages.
 
@@ -215,7 +215,6 @@ references/source/分析模板_原始.docx # original analysis template
 references/scope-confirmation.md # confirmation card + definition template
 references/full-coverage.md   # multi-pass full coverage, coverage ledger, context rules
 references/modes.md           # three modes: self / other / group (interaction)
-references/reading-protocol.md # capacity, chronological passes, ledger, anti-patterns
 scripts/corpus.py             # scan / chunk / sample / search / context / stats / outline
 scripts/coverage.py           # coverage ledger and coverage-rate check
 scripts/jsonl_chat.py         # streaming JSONL reader: overview/chunk/search/context

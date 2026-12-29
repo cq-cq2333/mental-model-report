@@ -84,7 +84,7 @@
 
 ## 它是什么 / 不是什么
 
-**是**：一套读料协议（`references/reading-protocol.md`）+ 分析前确认/统一口径（`references/scope-confirmation.md`）+ 全覆盖读法与覆盖台账（`references/full-coverage.md`）+ 一个模型定义（`references/theory.md`）+ 一份分析模板（`references/analysis-template.md`）+ 零依赖脚本（`corpus.py`、`coverage.py`、`jsonl_chat.py`、`docx2txt.py`）+ 一份写作质量线。
+**是**：分析前确认/统一口径（`references/scope-confirmation.md`）+ 全覆盖读料协议与覆盖台账（`references/full-coverage.md`）+ 一个模型定义（`references/theory.md`）+ 一份分析模板（`references/analysis-template.md`）+ 零依赖脚本（`corpus.py`、`coverage.py`、`jsonl_chat.py`、`docx2txt.py`）+ 一份写作质量线。
 
 **不是**：心理诊断工具。不输出人格障碍判断，不替代专业心理咨询。分析他人材料前应取得知情同意。
 
@@ -105,7 +105,7 @@ git clone https://github.com/cq-cq2333/mental-model-report.git \
 
 ### 只用 ChatGPT 网页版
 
-不能跑本地脚本，但读法仍然成立：先让它出目录和分段，再逐段读，每段读完立刻把证据落成表格。详见 `references/reading-protocol.md` 第二节。
+不能跑本地脚本，但读法仍然成立：先让它出目录和分段，再逐段读，每段读完立刻把证据落成表格。详见 `references/full-coverage.md`。
 
 ---
 
@@ -224,7 +224,6 @@ coverage.py --require-full 通过（100%）→ 按 analysis-template 的五节�
 │  ├─ scope-confirmation.md    # 分析前确认卡 + 统一口径模板
 │  ├─ full-coverage.md         # 全覆盖多轮读、覆盖台账、上下文取证
 │  ├─ modes.md                 # 三种模式：自我 / 他人 / 群聊（互动关系）
-│  ├─ reading-protocol.md      # 读料协议：容量表、时序推进、台账、反模式
 │  └─ source/
 │     ├─ 心智模型与交互框架.xlsx # 理论原文工作簿（模型框架 / 自身 / 世界）
 │     ├─ 分析模板.docx          # 修订版（按原文校订）

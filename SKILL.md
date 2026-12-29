@@ -16,6 +16,28 @@ description: "心智模型分析（展示我/盲点我/阴影我/沉睡我，自
 
 **不适用**：临床诊断、心理危机干预、给他人贴人格障碍标签。遇到自伤/伤人信号，转介，不给分析。
 
+## 使用手册
+
+**只从本文件开始；`references/` 按步骤按需打开，不要先通读全部。** 推荐阅读顺序：
+
+| 阶段 | 打开的文件 | 用来做什么 |
+|---|---|---|
+| 开始 | 本文件 `SKILL.md` | 总调度与决策门 |
+| 0 | `references/scope-confirmation.md` | 给用户确认卡；写 `分析确认单.md`、`分析口径.md` |
+| 1 / 6（群聊时） | `references/modes.md` | A 自我 / B 他人 / C 群聊的具体做法 |
+| 2 | `references/theory.md` → `references/analysis-template.md` | 原文整理的理论；报告五节骨架 |
+| 4 | `references/full-coverage.md` | 全覆盖多轮读、覆盖台账、上下文取证、子 agent 分片 |
+| 有分歧 / 验收 | `references/source/` 的 xlsx / docx | 只在核对术语和回原文时读 |
+
+**最短路径**：`SKILL.md` → `scope-confirmation.md` → `theory.md` → `analysis-template.md` → `full-coverage.md` →（群聊才加 `modes.md`）。
+
+- `references/source/` 是原文档案，不要默认全读；`README.md`、`README.en.md`、`CHANGELOG.md` 给维护者看，执行任务不用读。
+- 用户确认前只做只读盘点；确认后只用确认的范围与「分析口径.md」的数字。默认全覆盖；覆盖率没到 100% 不能写「通读 / 全覆盖」。
+- 所有引文先回看上下文、进 `证据台账.md`；报告正文按 `analysis-template.md` 的五节，末尾附「数据边界」。
+- 子 agent：只拿分配的消息块/范围和「分析口径.md」，也读 `theory.md` 与 `analysis-template.md`；按 `full-coverage.md` 的台账规则，不回传大段原文、不写最终报告。
+- 新一轮先看 `进度.md` 和覆盖台账，从下一块继续，不重读已完成块。
+- 不接临床诊断与危机干预，不给他人贴人格障碍标签。
+
 ## 工作流（按顺序，不跳步）
 
 ```
@@ -68,7 +90,7 @@ description: "心智模型分析（展示我/盲点我/阴影我/沉睡我，自
 
 口径至少要写清：正式源与去重规则、计数单位（一条消息＝什么）、时区与日期边界、分析对象、范围、覆盖定义、证据等级。同一数字在报告/台账/确认单里必须一致；改了就全部同步改。
 
-其他细则见 `references/reading-protocol.md` 和 `references/full-coverage.md`。
+其他细则见 `references/full-coverage.md`。
 
 ### 4. 读料：默认全覆盖
 
@@ -138,7 +160,6 @@ description: "心智模型分析（展示我/盲点我/阴影我/沉睡我，自
 | `references/modes.md` | 三种模式（自我 / 他人 / 群聊）具体做法 |
 | `references/scope-confirmation.md` | **分析前确认卡 + 统一口径模板** |
 | `references/full-coverage.md` | **全覆盖多轮读、覆盖台账、上下文取证** |
-| `references/reading-protocol.md` | 上下文预算、分块、台账、反模式 |
 | `references/analysis-template.md` | **分析模板（必读，v0.4.1 按原文修订）：数据来源 → 四象限 → 复合我 → 失衡循环 → 场域 → 成长** |
 | `references/source/分析模板.docx` | 修订后的分析模板 DOCX |
 | `references/source/分析模板_原始.docx` | 你提供的原始分析模板（未改，留档） |
