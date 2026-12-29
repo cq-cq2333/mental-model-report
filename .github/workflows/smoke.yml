@@ -46,8 +46,34 @@ jobs:
       - name: outline
         run: python scripts/corpus.py outline examples/分析节选.md --max 5
 
+      - name: context (quote verification)
+        run: python scripts/corpus.py --budget 1500 context examples/样例语料.txt --line 5 --before 2 --after 2
+
       - name: budget truncation does not crash
         run: python scripts/corpus.py --budget 300 search examples/样例语料.txt -q "我" -m 50
+
+      - name: coverage ledger reaches 100%
+        run: |
+          python scripts/coverage.py init coverage_test.csv
+          python scripts/coverage.py add coverage_test.csv --id B001 --start 1 --end 12 --chars 500
+          python scripts/coverage.py mark coverage_test.csv B001 done
+          python scripts/coverage.py add coverage_test.csv --id B002 --start 13 --end 24 --chars 500
+          python scripts/coverage.py mark coverage_test.csv B002 done
+          python scripts/coverage.py check coverage_test.csv --total 24 --require-full
+          python scripts/coverage.py next coverage_test.csv
+
+      - name: jsonl_chat smoke
+        run: |
+          cat > fixture.jsonl <<'EOF'
+          {"seq":1,"chat_no":1,"chat":"样例","time":"2025-11-01 10:00:00","sender":"我","text":"你好","type_name":"文本","base_type":1}
+          {"seq":2,"chat_no":1,"chat":"样例","time":"2025-11-01 10:01:00","sender":"小林","text":"最近还好吗","type_name":"文本","base_type":1}
+          {"seq":3,"chat_no":1,"chat":"样例","time":"2025-11-01 10:02:00","sender":"我","text":"挺好的，就是有点累","type_name":"文本","base_type":1}
+          {"seq":4,"chat_no":1,"chat":"样例","time":"2025-11-01 10:03:00","sender":"小林","text":"要不要出来走走","type_name":"文本","base_type":1}
+          EOF
+          python scripts/jsonl_chat.py overview fixture.jsonl --budget 1200
+          python scripts/jsonl_chat.py chunk fixture.jsonl --chat-no 1 --pick 2 --budget 800
+          python scripts/jsonl_chat.py search fixture.jsonl --q "累" --budget 800
+          python scripts/jsonl_chat.py context fixture.jsonl --seq 2 --before 1 --after 1 --budget 800
 
   docx:
     name: docx2txt.py · py3.12

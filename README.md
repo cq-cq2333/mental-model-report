@@ -17,6 +17,8 @@
 
 **2. 报告别套模板。** 只给理论坐标系和质量线（证据可溯、不贴诊断标签、数据不足就说不足），不为报告预设章节。最有解释力的象限是哪个，报告就从哪个长出来。
 
+**3. 先确认，默认全覆盖。** 分析前先确认文件类型和范围；默认按消息切块、多轮读完并记覆盖台账，100% 才算全覆盖。每条引文回看上下文，不把搜索命中或抽样说成通读。
+
 ---
 
 ## 理论基础
@@ -58,7 +60,7 @@
 
 象限之间不是静态分区，而是持续转化：压抑（展示 → 阴影）、否认（阴影 → 盲点）、反馈内化（盲点 → 展示）、涌现（沉睡 → 展示）、潜抑深化（阴影 → 沉睡）等十二个方向。转化失衡就有四种典型形态：**展示我过度扩张**（讨好、假我）、**阴影我膨胀**（内耗、抑郁倾向）、**盲点我过大**（频繁冲突、缺乏共情）、**沉睡我主宰**（被冲动控制、重复错误）。
 
-完整定义见 [`references/theory.md`](references/theory.md)——包含 12 条转化机制、四种失衡、场域对照表。
+完整定义见 [`references/theory.md`](references/theory.md)——包含 12 条转化机制、四种失衡、场域对照表。原文工作簿保存在 [`references/心智模型与交互框架.xlsx`](references/心智模型与交互框架.xlsx)，读本是按原文整理的；有出入以原文表为准。
 
 ---
 
@@ -82,7 +84,7 @@
 
 ## 它是什么 / 不是什么
 
-**是**：一套读料协议（`references/reading-protocol.md`）+ 一个模型定义（`references/theory.md`）+ 两个零依赖脚本（分块读取、docx 转换）+ 一份写作质量线。
+**是**：一套读料协议（`references/reading-protocol.md`）+ 分析前确认/统一口径（`references/scope-confirmation.md`）+ 全覆盖读法与覆盖台账（`references/full-coverage.md`）+ 一个模型定义（`references/theory.md`）+ 零依赖脚本（`corpus.py`、`coverage.py`、`jsonl_chat.py`、`docx2txt.py`）+ 一份写作质量线。
 
 **不是**：心理诊断工具。不输出人格障碍判断，不替代专业心理咨询。分析他人材料前应取得知情同意。
 
@@ -116,7 +118,7 @@ git clone https://github.com/cq-cq2333/mental-model-report.git \
 | [wechat-history-skill](https://github.com/cq-cq2333/wechat-history-skill) | 只读的微信 4.x 读取 skill：自动取密钥、解密 SQLCipher、按会话 / 历史 / 搜索返回 JSON | 已经在用 agent，想让 agent 自己去读、自己导出 |
 | [WeChatDataAnalysis](https://github.com/LifeArchiveProject/WeChatDataAnalysis) | 微信 4.x 数据库解密与分析：实时更新、聊天记录与朋友圈导出、年度总结 | 想先在本地把记录批量导成文件，再交给分析 |
 
-导出格式建议：**每行「时间 说话人: 内容」的 txt 或 csv**——`corpus.py stats` / `network` 就是按这个格式识别说话人的。docx 导出也没问题，先用 `scripts/docx2txt.py` 转一次。
+导出格式建议：**每行「时间 说话人: 内容」的 txt 或 csv**——`corpus.py stats` / `network` 就是按这个格式识别说话人的；若是结构化 JSONL（如 wechat-history 导出），用 `scripts/jsonl_chat.py`。docx 导出也没问题，先用 `scripts/docx2txt.py` 转一次。同一批消息同时有 JSONL 和 TXT 时，指定一个为正式源、另一个只作阅读视图，**不重复计数**。
 
 隐私：这两个工具都在本地解密，数据不出机器；但解密后的明文同样敏感——分析完清理中间文件，公开报告前脱敏。
 
@@ -125,20 +127,30 @@ git clone https://github.com/cq-cq2333/mental-model-report.git \
 ## 快速开始
 
 ```bash
-# 1. 放材料
-mkdir -p 素材/小林 && cp ~/Downloads/聊天记录.txt 素材/小林/
-
-# 2. 先扫，不先读
+# 1. 放材料，只做只读盘点（不开始细读）
 python scripts/corpus.py scan 素材/小林/
+# 或：python scripts/jsonl_chat.py overview 全部消息.jsonl
 
-# 3. 按时间顺序，逐段读（一轮一段）
+# 2. 把 scope-confirmation.md 的确认卡给用户：文件类型 / 对象 / 范围 / 读法 / 预计轮次
+#   用户确认后写 分析确认单.md + 分析口径.md
+
+# 3. 默认全覆盖：切块、读块、写台账、记覆盖
 python scripts/corpus.py chunk 素材/小林/聊天记录.txt --from 2025-11-01 --to 2025-11-30 --count 200
+python scripts/coverage.py init 覆盖台账.csv
+python scripts/coverage.py add 覆盖台账.csv --id B001 --start 1 --end 200 --chars 6000
+python scripts/coverage.py mark 覆盖台账.csv B001 done
 
-# 4. 每读完一段，把证据和「阶段状态」写进 证据台账.md
-#    台账模板见 examples/证据台账_样例.md
+# 4. 引文取证：回看上下文（不是只读关键句）
+python scripts/corpus.py context 素材/小林/聊天记录.txt --line 42 --before 10 --after 10
+python scripts/jsonl_chat.py context 全部消息.jsonl --seq 450338 --before 10 --after 10
 
-# 5. 台账足够后写报告（结构自定）
+# 5. 全覆盖校验：--require-full 通过才写「全覆盖」
+python scripts/coverage.py check 覆盖台账.csv --total 240 --require-full
+
+# 6. 写报告（结构自定）并附数据边界：实际覆盖率、没读什么、最弱象限
 ```
+
+台账字段、切块和上下文硬规则见 [`references/full-coverage.md`](references/full-coverage.md)；确认卡与统一口径见 [`references/scope-confirmation.md`](references/scope-confirmation.md)。
 
 ---
 
@@ -148,31 +160,38 @@ python scripts/corpus.py chunk 素材/小林/聊天记录.txt --from 2025-11-01 
 |---|---|---|
 | `scan` | 文件清单：行数/编码/时间范围/首句 | `scan 素材/小林/` |
 | `chunk` | 分块读取，支持按日期、按步长 | `chunk f.txt --from 2025-11-01 --to 2025-11-30 --count 200` |
-| `chunk --stride` | 保留时间轴、降低密度 | `chunk f.txt --count 200 --stride 3` |
-| `sample` | 全文均匀抽样 | `sample f.txt -k 8` |
-| `search` | 关键词检索（补缺用） | `search 素材/小林/ -q "小时候\|我妈" -w 2 -m 15` |
+| `chunk --stride` | 保留时间轴、降低密度（**只用于抽样模式，不算全覆盖**） | `chunk f.txt --count 200 --stride 3` |
+| `context --line` | 看某一行前后上下文（引文取证必用） | `context f.txt --line 42 --before 10 --after 10` |
+| `sample` | 全文均匀抽样（抽样模式） | `sample f.txt -k 8` |
+| `search` | 关键词检索（只定位，命中后回 `context`） | `search 素材/小林/ -q "小时候\|我妈" -w 2 -m 15` |
 | `stats` | 说话人条数、时间跨度、消息长度 | `stats f.txt` |
 | `network` | 群聊互动强度：相邻发言对 + 每人首要对话对象 | `network 群聊.txt --top 15` |
 | `outline` | Markdown 标题 / 日期分隔行 | `outline f.md` |
+| `coverage.py` | 全覆盖台账与覆盖率校验（init/add/mark/next/check） | `coverage.py check 覆盖台账.csv --total 240 --require-full` |
+| `jsonl_chat.py` | 结构化聊天 JSONL：overview/chunk/search/context/seq | `jsonl_chat.py context 全部消息.jsonl --seq 123 --before 10 --after 10` |
 | `docx2txt.py` | docx → Markdown（含合并单元格表格） | `docx2txt.py 材料.docx` |
 
-所有命令共享输出预算（默认 8000 字符），超出自动截断并提示如何继续。材料是 docx 时先跑 `docx2txt.py`。
+所有命令共享输出预算（默认 8000 字符），超出自动截断并提示如何继续。材料是 docx 时先跑 `docx2txt.py`。工具输出必须略低于宿主的裁剪阈值（DSH 默认约 8192 字符）；1M 上下文不代表一次能塞下全部原文。
 
 ---
 
 ## 核心工作流
 
 ```
-scan（看清材料形状）
+只读盘点（scan / overview）
   ↓
-按时序推进：切月/切事件 → chunk 逐段读 → 写台账（证据表 + 时间线表）
+分析前确认：文件类型、对象、范围、读法、预计代价 → 分析确认单.md
   ↓
-时间线表告诉你「什么时候变了」；证据表告诉你「凭什么这么说」
+定口径（分析口径.md）：正式源、去重、单位、时区、覆盖定义、证据等级
   ↓
-按象限归类 → 找张力 → 定失衡类型 → 写报告（结构自定）
+默认全覆盖：切消息块 → 逐块读 → 阶段状态 + 带上下文的证据 → 覆盖台账
+  ↓
+上下文取证：引文前后各 2 条起；冲突/关系读整天；search 命中必须回看
+  ↓
+coverage.py --require-full 通过（100%）→ 按象限归档 → 找张力 → 定失衡 → 写报告
 ```
 
-**台账是唯一的记忆**：写盘之后允许忘掉原文；没进台账的证据不许进报告。
+**台账是唯一的记忆**：写盘之后允许忘掉原文；没进台账的证据不许进报告。**没有 100% 覆盖，只能写实际覆盖率，不能写「通读 / 全覆盖」。**
 
 ---
 
@@ -187,7 +206,7 @@ scan（看清材料形状）
 | 200K | 16 万字 | 4,000 行 |
 | 1M | 80 万字 | 20,000 行 |
 
-材料超过表里行数的 60%，就别指望一次读完——按时间分轮，`--stride` 降密度，或让子 agent 按月份分片读、只回报台账行。
+材料超过表里行数的 60%，就别指望一次读完。默认做法是**按消息切块的多轮全覆盖**（`references/full-coverage.md`）：每块都要读、记覆盖、带上下文，100% 才算读完；不是用 `--stride` 抽样充数。1M 上下文按可支配预算约装 80–100 万字（一个满窗），装不下 2,764 万字这种量级（约二十几个满窗）。
 
 ---
 
@@ -199,12 +218,18 @@ scan（看清材料形状）
 ├─ CHANGELOG.md                # 版本记录
 ├─ assets/                     # 两张模型图（README 引用）
 ├─ references/
-│  ├─ theory.md                # 模型定义：四世界 / 四基础我 / 四复合我 / 12 条转化
+│  ├─ theory.md                # 按原文整理的模型定义：四世界 / 四基础我 / 四复合我 / 12 条转化
+│  ├─ 心智模型与交互框架.xlsx  # 理论原文工作簿（模型框架 / 自身 / 世界）
+│  ├─ theory-source.txt        # 原文工作簿的文本提取
+│  ├─ scope-confirmation.md    # 分析前确认卡 + 统一口径模板
+│  ├─ full-coverage.md         # 全覆盖多轮读、覆盖台账、上下文取证
 │  ├─ modes.md                 # 三种模式：自我 / 他人 / 群聊（互动关系）
 │  ├─ reading-protocol.md      # 读料协议：容量表、时序推进、台账、反模式
 │  └─ example-structures.md    # 两种历史版式（仅供参考，不是规定）
 ├─ scripts/
-│  ├─ corpus.py                # 扫描 / 分块 / 抽样 / 检索 / 统计
+│  ├─ corpus.py                # 扫描 / 分块 / 抽样 / 检索 / context / 统计
+│  ├─ coverage.py              # 全覆盖覆盖台账 / 覆盖率校验
+│  ├─ jsonl_chat.py            # JSONL 流式读取：overview/chunk/search/context
 │  └─ docx2txt.py              # docx → Markdown
 └─ examples/
    ├─ 样例语料.txt              # 虚构私聊，用来试跑
@@ -222,6 +247,12 @@ scan（看清材料形状）
 **为什么先写台账再写报告？** 上下文会丢，台账不会。台账同时也是"数据边界"的证据：哪一段没读、哪个象限没证据，一目了然。
 
 **为什么不给报告模板？** 模板会让人把材料硬塞进章节。只保留质量线，让结构从材料里长出来。
+
+**为什么要先确认、要统一口径？** 同一批消息常有 TXT/JSONL 多份导出；口径不先钉死，就会重复计数、范围漂移、把「全量统计」说成「读过」。确认单是分析范围的合同，口径表是全篇数字的唯一来源。
+
+**为什么坚持只看上下文、不认孤句？** 搜索命中的一句可能是在引用、反讽、转述别人的话，或者上下文里说的根本不是同一件事。至少回看前后各 2 条；冲突/关系类读整天；`search` 只负责定位。
+
+**为什么说「全覆盖」而不是「通读」？** 全覆盖 = 范围内每条消息至少进入过一次模型读取块，可以多轮、可重叠上下文，用覆盖台账证明；单次通读 = 一个窗口塞下全部原文，通常做不到，也不承诺。
 
 ---
 

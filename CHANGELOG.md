@@ -1,5 +1,25 @@
 # Changelog
 
+## v0.3.0 — 2026-12-29
+
+### Added
+
+- **分析前确认**（`references/scope-confirmation.md`）：先确认文件类型、分析对象/模式、时间/会话范围、是否含群、读法与预计轮次，确认前只做只读盘点；确认结果写 `分析确认单.md`，改范围要重确认。
+- **统一口径**：新增 `分析口径.md` 模板与术语表——全量统计 / 全覆盖阅读 / 抽样精读 / 单次通读；统一正式源、去重、计数单位、时区、覆盖率、证据等级。
+- **全覆盖多轮读**（`references/full-coverage.md`）：按消息切块，逐块读、逐块记；新增 `scripts/coverage.py`（init / add / mark / next / check），`--require-full` 校验覆盖率是否 100%。
+- **上下文取证**：引文前至少回看前后各 2 条；冲突、关系、反讽、转述读整天/整段（前后 10 条起）。`search` 只做定位，命中后必须 `context` 回看。证据台账新增「上下文」「证据等级」列。
+- **`corpus.py context`**：`context --line N --before 10 --after 10`，按行看引文上下文。
+- **`scripts/jsonl_chat.py`**：结构化聊天 JSONL 的流式读取器（overview / chunk / search / context / seq），支持 `--fields` / `--me`。
+- **理论原文快照**：`references/心智模型与交互框架.xlsx` 与 `references/theory-source.txt`。
+
+### Changed
+
+- `references/theory.md` 按《心智模型与交互框架.xlsx》原文重写：补齐四象限的交叉与重合（镜中我 / 忽视面 / 隐匿面 / 未知我）、四复合我的原定义、正常健康四条、每组转化的「病理状态」、场域典型情境 / 互动模式表、存在恐惧完整表述；原文没有的旧整理者推断（某些边界判据、三层焦虑层级）不再当原文。
+- `references/reading-protocol.md`、`references/modes.md` 对齐新流程：默认**全覆盖多轮读**，不能用 `--stride` / `sample` / 信息饱和提前停（抽样模式除外）；信息饱和停读只适用于用户明确选择的抽样。
+- `SKILL.md`：工作流改为 0 分析前确认 → 1 定模式 → 2 读理论 → 3 定口径 → 4 默认全覆盖读料 → 5 上下文取证 → 6 分析 → 7 报告与校验。
+- `references/example-structures.md` 去掉旧「驱动力层级」措辞；`corpus.py` 的预算说明改为默认 8000。
+- 明确「全覆盖 ≠ 单次通读」：1M 上下文也装不下 2,764 万字（约二十几个满窗）；覆盖 100% 才可写「通读 / 全覆盖」。
+
 ## v0.2.0 — 2026-12-03
 
 ### Added

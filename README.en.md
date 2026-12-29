@@ -9,11 +9,13 @@
 
 ---
 
-## Two problems it solves
+## Three problems it solves
 
 **1. The material is too big to read.** Three months of private chat is tens of thousands of lines and hundreds of thousands of tokens. Dump it into context once and there is no room left to think. This skill splits reading into *chronological passes*, each ending with the evidence written to a ledger on disk. Context can be lost; the ledger cannot.
 
 **2. Reports should not be poured into a template.** The skill ships the theory and a quality bar (traceable evidence, no diagnostic labels, say "insufficient data" when it is), not a chapter list. Whichever quadrant explains most, the report grows from there.
+
+**3. Confirm first, read to full coverage.** Confirm the file type and scope before analysis. By default, split into message blocks, read every block over multiple passes, and record coverage — only 100% counts as full coverage. Every quote is checked against its surrounding messages; a search hit or a sample is never called a full read.
 
 ---
 
@@ -56,7 +58,7 @@ The matrix view puts all four worlds, four basic selves and four composite selve
 
 The quadrants keep transforming into each other — repression (presented → shadow), denial (shadow → blind), internalising feedback (blind → presented), emergence (sleeping → presented), deepening repression (shadow → sleeping) and seven more directions. When the traffic is lopsided you get one of four patterns: over-extended presented self (people-pleasing, false self), inflated shadow (rumination, depressive direction), oversized blind self (constant conflict, low empathy), or a ruling sleeping self (driven by impulse, repeating mistakes).
 
-Full definitions — 12 transformations, four imbalances, field comparison table — in [`references/theory.md`](references/theory.md).
+Full definitions — 12 transformations, four imbalances, field comparison table — in [`references/theory.md`](references/theory.md). The original theory workbook is kept at [`references/心智模型与交互框架.xlsx`](references/心智模型与交互框架.xlsx); the Markdown is a transcription and the workbook prevails.
 
 ---
 
@@ -80,7 +82,7 @@ Details, including role signatures, dyad analysis and privacy handling: [`refere
 
 ## What it is / is not
 
-**Is**: a reading protocol (`references/reading-protocol.md`), a model definition (`references/theory.md`), two dependency-free scripts (bounded reading, docx conversion), and a writing quality bar.
+**Is**: a reading protocol (`references/reading-protocol.md`), a pre-analysis confirmation and definitions step (`references/scope-confirmation.md`), a full-coverage method and coverage ledger (`references/full-coverage.md`), a model definition (`references/theory.md`), dependency-free scripts (`corpus.py`, `coverage.py`, `jsonl_chat.py`, `docx2txt.py`), and a writing quality bar.
 
 **Is not**: a diagnostic tool. It never emits personality-disorder labels and does not replace a clinician. Get consent before analysing someone else's messages.
 
@@ -110,7 +112,7 @@ This skill reads and analyses — it does not extract data from WeChat. Two comp
 | [wechat-history-skill](https://github.com/cq-cq2333/wechat-history-skill) | Read-only WeChat 4.x access for agents: key recovery, SQLCipher decryption, sessions / history / search as JSON | an agent that fetches the data itself |
 | [WeChatDataAnalysis](https://github.com/LifeArchiveProject/WeChatDataAnalysis) | WeChat 4.x database decryption and analysis: live updates, chat and Moments export, annual reports | bulk-exporting records to files first |
 
-Preferred shape: **one line per message, `time speaker: content`** as txt or csv — that is what `stats` and `network` parse. docx works too after `docx2txt.py`.
+Preferred shape: **one line per message, `time speaker: content`** as txt or csv — that is what `stats` and `network` parse. Structured JSONL exports (such as wechat-history output) use `scripts/jsonl_chat.py`; docx works after `docx2txt.py`. When JSONL and TXT hold the same messages, pick one as the canonical source and treat the other as a reading view — never count both.
 
 Privacy: both tools decrypt locally, nothing leaves the machine — but the plaintext is sensitive. Clean up intermediate files and anonymise before sharing any report.
 
@@ -119,19 +121,31 @@ Privacy: both tools decrypt locally, nothing leaves the machine — but the plai
 ## Quick start
 
 ```bash
-mkdir -p 素材/alex && cp ~/Downloads/chat.txt 素材/alex/
-
-# 1. scan first, never read blindly
+# 1. put the material in place; inventory only (no close reading yet)
 python scripts/corpus.py scan 素材/alex/
+# or: python scripts/jsonl_chat.py overview 全部消息.jsonl
 
-# 2. read chronologically, one period per pass
+# 2. show the user the confirmation card (file type / object / scope / method / cost);
+#    after confirmation write 分析确认单.md + 分析口径.md
+
+# 3. default full coverage: block, read, write the ledger, mark the coverage
 python scripts/corpus.py chunk 素材/alex/chat.txt --from 2025-11-01 --to 2025-11-30 --count 200
+python scripts/coverage.py init 覆盖台账.csv
+python scripts/coverage.py add 覆盖台账.csv --id B001 --start 1 --end 200 --chars 6000
+python scripts/coverage.py mark 覆盖台账.csv B001 done
 
-# 3. after each pass, write evidence + a one-line "stage state" into 证据台账.md
-#    (see examples/证据台账_样例.md)
+# 4. context before evidence (never quote a search hit alone)
+python scripts/corpus.py context 素材/alex/chat.txt --line 42 --before 10 --after 10
+python scripts/jsonl_chat.py context 全部消息.jsonl --seq 450338 --before 10 --after 10
 
-# 4. write the report once the ledger is saturated — structure is yours
+# 5. refuse to say "full coverage" until this passes
+python scripts/coverage.py check 覆盖台账.csv --total 240 --require-full
+
+# 6. write the report (your structure) and add the data-boundary section
+#    (actual coverage, what was not read, weakest quadrant)
 ```
+
+Fields, block planning and the context rules: [`references/full-coverage.md`](references/full-coverage.md); confirmation card and definitions: [`references/scope-confirmation.md`](references/scope-confirmation.md).
 
 ---
 
@@ -140,26 +154,35 @@ python scripts/corpus.py chunk 素材/alex/chat.txt --from 2025-11-01 --to 2025-
 | Command | Purpose |
 |---|---|
 | `scan` | file list: lines / encoding / date range / first line |
-| `chunk` | bounded read; `--from/--to` slice by date, `--stride N` keeps the timeline at lower density |
-| `sample` | evenly spaced samples across a whole file |
-| `search` | keyword hits with context (a gap-filling tool, not the main read path) |
+| `chunk` | bounded read; `--from/--to` slice by date, `--stride N` only for sampling mode (does **not** count as full coverage) |
+| `context --line` | read the lines around a given line — required for quote verification |
+| `sample` | evenly spaced samples across a whole file (sampling mode) |
+| `search` | keyword hits with context (locate only; follow every hit with `context`) |
 | `stats` | speaker counts, date span, message-length distribution |
 | `network` | group interaction: adjacent-speaker pairs, each person's primary counterpart |
 | `outline` | markdown headings or date separators |
+| `coverage.py` | full-coverage ledger and check (init/add/mark/next/check) |
+| `jsonl_chat.py` | structured chat JSONL: overview/chunk/search/context/seq |
 | `docx2txt.py` | docx → markdown, merged-cell tables handled |
 
-Every command shares an output budget (8000 chars by default) and truncates with a hint on how to continue.
+Every command shares an output budget (8000 chars by default) and truncates with a hint on how to continue. Keep each output just below the host's truncation threshold (DSH clips around 8192 chars); a 1M-token context still does not let you fit the whole corpus at once.
 
 ---
 
 ## Reading workflow
 
 ```
-scan → split by month/event → chunk pass by pass → ledger (evidence + timeline)
-     → classify into quadrants → find the tension → name the imbalance → write
+inventory only (scan / overview)
+  → confirmation: file type, object, scope, method, cost → 分析确认单.md
+  → definitions (分析口径.md): canonical source, dedupe, units, timezone, coverage, evidence grade
+  → default full coverage: message blocks → read → stage state + contextual evidence → 覆盖台账
+  → context check: at least 2 messages before/after; whole day for conflict/relationship; search hits must be re-read
+  → coverage.py --require-full passes (100%) → classify quadrants → find the tension → name the imbalance → write
 ```
 
 Chronological on purpose: the thing this framework explains best is *change* — how the presented self drifts, how the shadow accumulates, how the same loop repeats. Jumping around by keyword yields quotable lines, not a trajectory.
+
+**The ledger is the only memory**: once written to disk you may forget the raw text; no evidence without a ledger row. Without 100% coverage, state the actual percentage — never call it "read through" or "full coverage".
 
 ---
 
@@ -174,7 +197,7 @@ Estimated at 1 char ≈ 1 token, 40 chars per chat line, with 20–30% reserved 
 | 200K | 160k chars | 4,000 |
 | 1M | 800k chars | 20,000 |
 
-Beyond ~60% of those numbers, read in passes: `--stride` to lower density, or fan out to sub-agents by month and have them return ledger rows only.
+Beyond ~60% of those numbers you cannot read it in one go. The default is **multi-pass full coverage over message blocks** (`references/full-coverage.md`): read every block, record the coverage, keep the context, and count only 100% as done. Do not use `--stride` sampling and call it complete. Even a 1M-token context holds roughly 0.8–1M Chinese characters (one full window) — far short of a 27M-character corpus (about two dozen windows).
 
 ---
 
@@ -185,10 +208,16 @@ SKILL.md                      # the skill file agents read
 CHANGELOG.md                  # release history
 assets/                       # two model diagrams used by the README
 references/theory.md          # four worlds, four basic selves, four composite selves, 12 transformations
+references/心智模型与交互框架.xlsx # original theory workbook (model frame / self / world)
+references/theory-source.txt  # plain-text extraction of the workbook
+references/scope-confirmation.md # confirmation card + definition template
+references/full-coverage.md   # multi-pass full coverage, coverage ledger, context rules
 references/modes.md           # three modes: self / other / group (interaction)
 references/reading-protocol.md# capacity, chronological passes, ledger, anti-patterns
 references/example-structures.md # two historical layouts (optional, not prescribed)
-scripts/corpus.py             # scan / chunk / sample / search / stats / outline
+scripts/corpus.py             # scan / chunk / sample / search / context / stats / outline
+scripts/coverage.py           # coverage ledger and coverage-rate check
+scripts/jsonl_chat.py         # streaming JSONL reader: overview/chunk/search/context
 scripts/docx2txt.py           # docx -> markdown
 examples/                     # fictional private chat + group chat, ledger, excerpt
 ```
@@ -200,6 +229,9 @@ examples/                     # fictional private chat + group chat, ledger, exc
 - **Chronological reading over keyword jumping** — trajectories, not quotes.
 - **Ledger before report** — context is lossy, the ledger is not; it also documents what was *not* read.
 - **No report template** — templates make people stuff material into chapters.
+- **Confirmation before reading, one set of definitions** — duplicate exports otherwise get counted twice, scope drifts, and "scanned" gets confused with "read".
+- **Context before evidence** — search hits can be quotes, irony or someone else's words; always read at least two messages on both sides (a whole day for conflict/relationship topics).
+- **Full coverage, not one-shot reading** — every message enters a model read block (multi-pass, overlapping context, a coverage ledger proves it); one-shot reading is not promised.
 
 ---
 

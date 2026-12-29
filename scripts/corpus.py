@@ -7,16 +7,18 @@
   sample   全文均匀抽样 k 段（摸语感最快的方式）
   search   关键词检索（带上下文窗口，只输出命中的片段）
   chunk    精确分块读取（--start / --count）
+  context  看某一行前后的上下文（引文取证用）
   stats    说话人统计、时间分布、消息长度分布
   outline  结构大纲（Markdown 标题 / 日期分隔行）
 
-所有命令共用输出预算（默认 12000 字符），超出即截断并提示如何继续。
+所有命令共用输出预算（默认 8000 字符，可 --budget 调，但不要超过宿主的工具结果裁剪阈值），超出即截断并提示如何继续。
 
 示例:
   python corpus.py scan 素材/张三
   python corpus.py sample 素材/张三/私聊.txt -k 8
   python corpus.py search 素材/张三 -q "小时候|我妈|转学" -w 2 -m 15
   python corpus.py chunk 素材/张三/私聊.txt --start 1200 --count 200
+  python corpus.py context 素材/张三/私聊.txt --line 1250 --before 15 --after 15
   python corpus.py stats 素材/张三/私聊.txt
 """
 
@@ -377,6 +379,25 @@ def cmd_stats(args, out: Out) -> None:
         out("\n未识别到「说话人: 内容」格式；若是导出文件，先看前 5 行确认格式。")
 
 
+def cmd_context(args, out: Out) -> None:
+    """看某一行前后的上下文（用于回看引文语境；行号 ≠ 消息条数）。"""
+    f = Path(args.file)
+    text, enc = read_text(f)
+    lines = split_lines(text)
+    n = len(lines)
+    if args.line < 1 or args.line > n:
+        raise SystemExit(f"--line 超出范围（1..{n}）")
+    center = args.line - 1
+    lo = max(0, center - max(0, args.before))
+    hi = min(n, center + max(0, args.after) + 1)
+    out(f"# {f.name} | 上下文 第 {lo + 1}–{hi} 行（中心 第 {args.line} 行）| 共 {n:,} 行 | {enc}")
+    for j in range(lo, hi):
+        mark = "→" if j == center else " "
+        if not out(f"{mark}{j + 1:>6}| {lines[j][: args.max_chars]}"):
+            break
+    out("\n提示：多行消息里，行号不等于消息条数。引用前要确认 谁→对谁说→前一条→后一条。")
+
+
 def cmd_outline(args, out: Out) -> None:
     f = Path(args.file)
     text, enc = read_text(f)
@@ -440,6 +461,14 @@ def main(argv: list[str] | None = None) -> None:
     p.add_argument("--to", dest="date_to", help="结束日期 YYYY-MM-DD")
     p.add_argument("--max-chars", type=int, default=500)
     p.set_defaults(func=cmd_chunk)
+
+    p = sub.add_parser("context", help="看某一行前后的上下文（引文取证用）")
+    p.add_argument("file")
+    p.add_argument("--line", type=int, required=True, help="中心行号（1 起）")
+    p.add_argument("--before", type=int, default=10, help="往前看几行，默认 10")
+    p.add_argument("--after", type=int, default=10, help="往后看几行，默认 10")
+    p.add_argument("--max-chars", type=int, default=500)
+    p.set_defaults(func=cmd_context)
 
     p = sub.add_parser("stats", help="说话人与长度统计")
     p.add_argument("file")
