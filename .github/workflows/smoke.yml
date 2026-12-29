@@ -61,6 +61,7 @@ jobs:
           python scripts/coverage.py mark coverage_test.csv B002 done
           python scripts/coverage.py check coverage_test.csv --total 24 --require-full
           python scripts/coverage.py next coverage_test.csv
+          python scripts/coverage.py check examples/覆盖台账_样例.csv --total 24 --require-full
 
       - name: jsonl_chat smoke
         run: |

@@ -219,7 +219,7 @@ scripts/corpus.py             # scan / chunk / sample / search / context / stats
 scripts/coverage.py           # coverage ledger and coverage-rate check
 scripts/jsonl_chat.py         # streaming JSONL reader: overview/chunk/search/context
 scripts/docx2txt.py           # docx -> markdown
-examples/                     # fictional private chat + group chat, ledger, excerpt
+examples/                     # fictional chats, ledger with context, coverage sample, excerpt
 ```
 
 ---
