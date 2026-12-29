@@ -113,3 +113,5 @@ jobs:
           grep -q "四象限图谱" template.md
           grep -q "四个复合我的动力学" template.md
           grep -q "场域互动模式深度分析" template.md
+          grep -q "正常健康基线" template.md
+          grep -q "步骤数不限" template.md

@@ -13,7 +13,7 @@
 
 **1. The material is too big to read.** Three months of private chat is tens of thousands of lines and hundreds of thousands of tokens. Dump it into context once and there is no room left to think. This skill splits reading into *chronological passes*, each ending with the evidence written to a ledger on disk. Context can be lost; the ledger cannot.
 
-**2. Reports follow one shared analysis template.** Use `references/analysis-template.md` (from 分析模板.docx): data source → four-quadrant map → four composite selves → imbalance and loop → field interactions → growth paths. The template sets the skeleton; every claim still has to return to evidence.
+**2. Reports follow one shared analysis template.** Use `references/analysis-template.md` (from 分析模板.docx, revised against the theory workbook): data source → four-quadrant map → four composite selves → imbalance and loop → field interactions → growth paths. The template sets the skeleton; every claim still has to return to evidence.
 
 **3. Confirm first, read to full coverage.** Confirm the file type and scope before analysis. By default, split into message blocks, read every block over multiple passes, and record coverage — only 100% counts as full coverage. Every quote is checked against its surrounding messages; a search hit or a sample is never called a full read.
 
@@ -210,7 +210,8 @@ assets/                       # two model diagrams used by the README
 references/theory.md          # four worlds, four basic selves, four composite selves, 12 transformations
 references/source/心智模型与交互框架.xlsx # original theory workbook (model frame / self / world)
 references/analysis-template.md # required template: five sections + voice
-references/source/分析模板.docx # original analysis template
+references/source/分析模板.docx # revised template (v0.4.1)
+references/source/分析模板_原始.docx # original analysis template
 references/scope-confirmation.md # confirmation card + definition template
 references/full-coverage.md   # multi-pass full coverage, coverage ledger, context rules
 references/modes.md           # three modes: self / other / group (interaction)
