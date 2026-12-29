@@ -13,7 +13,7 @@
 
 **1. The material is too big to read.** Three months of private chat is tens of thousands of lines and hundreds of thousands of tokens. Dump it into context once and there is no room left to think. This skill splits reading into *chronological passes*, each ending with the evidence written to a ledger on disk. Context can be lost; the ledger cannot.
 
-**2. Reports follow one shared analysis template.** Use `references/analysis-template.md` (from 分析模板.docx, revised against the theory workbook): data source → four-quadrant map → four composite selves → imbalance and loop → field interactions → growth paths. The template sets the skeleton; every claim still has to return to evidence.
+**2. The report skeleton depends on the mode.** **A/B individual analysis** uses `references/analysis-template.md` (from 分析模板.docx, revised against the theory workbook): data source → four-quadrant map → four composite selves → imbalance and loop → field interactions → growth paths. **C group analysis** uses the dedicated group skeleton in `references/modes.md`: relationship structure → roles/dyads/interaction patterns → four worlds → data boundary; it does not apply the individual four-quadrant/composite-self/imbalance framework to a group, and does not add growth paths by default. The template sets the skeleton; every claim still has to return to evidence.
 
 **3. Confirm first, read to full coverage.** Confirm the file type and scope before analysis. By default, split into message blocks, read every block over multiple passes, and record coverage — only 100% counts as full coverage. Every quote is checked against its surrounding messages; a search hit or a sample is never called a full read.
 
@@ -74,7 +74,7 @@ Full definitions — 12 transformations, four imbalances, field comparison table
 
 **Other**: read the private chat chronologically first, then the third-party accounts separately, then build a "how they see themselves vs how others see them" table. The bigger the gap, the bigger the blind self.
 
-**Group**: the unit of analysis is the **relationship**, not the person. Build three tables — members (`stats`), interaction (`network`: adjacent-speaker pairs and each person's primary counterpart), topics (manual) — then identify roles (centre / edge / mediator / agitator / information source), then examine dyads, then compare the same person across group chat, another group, and private chat.
+**Group**: the unit of analysis is the **relationship and the field**, not the person. Build three tables — members (`stats`), interaction (`network`: adjacent-speaker pairs and each person's primary counterpart), topics (entry only: who starts, who picks up, who ends) — then identify roles (centre / edge / mediator / agitator / information source), examine dyads and triads, and trace recurring interaction patterns and group cycles. Place all of this in the **four worlds** (reality / shadow / subjective / chaos). The individual four-quadrant / composite-self / imbalance framework is not applied to the group as a whole, and growth paths are not added by default; analysing a specific member's quadrants moves to mode B.
 
 Details, including role signatures, dyad analysis and privacy handling: [`references/modes.md`](references/modes.md).
 
@@ -82,7 +82,7 @@ Details, including role signatures, dyad analysis and privacy handling: [`refere
 
 ## What it is / is not
 
-**Is**: a pre-analysis confirmation and definitions step (`references/scope-confirmation.md`), a full-coverage reading protocol and coverage ledger (`references/full-coverage.md`), a model definition (`references/theory.md`), a required analysis template (`references/analysis-template.md`), dependency-free scripts (`corpus.py`, `coverage.py`, `jsonl_chat.py`, `docx2txt.py`), and a writing quality bar.
+**Is**: a pre-analysis confirmation and definitions step (`references/scope-confirmation.md`), a full-coverage reading protocol and coverage ledger (`references/full-coverage.md`), a model definition (`references/theory.md`), a required A/B analysis template (`references/analysis-template.md`), a dedicated C group-chat skeleton (`references/modes.md`), dependency-free scripts (`corpus.py`, `coverage.py`, `jsonl_chat.py`, `docx2txt.py`), and a writing quality bar.
 
 **Is not**: a diagnostic tool. It never emits personality-disorder labels and does not replace a clinician. Get consent before analysing someone else's messages.
 
@@ -141,11 +141,11 @@ python scripts/jsonl_chat.py context 全部消息.jsonl --seq 450338 --before 10
 # 5. refuse to say "full coverage" until this passes
 python scripts/coverage.py check 覆盖台账.csv --total 240 --require-full
 
-# 6. write the report following references/analysis-template.md (data source → sections 1–5)
-#    and append the data-boundary section (actual coverage, what was not read, weakest quadrant)
+# 6. write the report by mode: A/B → references/analysis-template.md; C group → the C group skeleton in references/modes.md
+#    and append the data-boundary section (actual coverage, what was not read, weakest quadrant for A/B / weakest field or evidence face for C)
 ```
 
-Fields, block planning and the context rules: [`references/full-coverage.md`](references/full-coverage.md); confirmation card and definitions: [`references/scope-confirmation.md`](references/scope-confirmation.md); the required report skeleton: [`references/analysis-template.md`](references/analysis-template.md).
+Fields, block planning and the context rules: [`references/full-coverage.md`](references/full-coverage.md); confirmation card and definitions: [`references/scope-confirmation.md`](references/scope-confirmation.md); A/B skeleton: [`references/analysis-template.md`](references/analysis-template.md); C group skeleton: [`references/modes.md`](references/modes.md).
 
 ---
 
@@ -209,12 +209,12 @@ CHANGELOG.md                  # release history
 assets/                       # two model diagrams used by the README
 references/theory.md          # four worlds, four basic selves, four composite selves, 12 transformations
 references/source/心智模型与交互框架.xlsx # original theory workbook (model frame / self / world)
-references/analysis-template.md # required template: five sections + voice
+references/analysis-template.md # A/B template: five sections + voice (not for C groups)
 references/source/分析模板.docx # revised template (v0.4.1)
 references/source/分析模板_原始.docx # original analysis template
 references/scope-confirmation.md # confirmation card + definition template
 references/full-coverage.md   # multi-pass full coverage, coverage ledger, context rules
-references/modes.md           # three modes: self / other / group (interaction)
+references/modes.md           # three modes: self / other / group (interaction); includes the C group-chat skeleton
 scripts/corpus.py             # scan / chunk / sample / search / context / stats / outline
 scripts/coverage.py           # coverage ledger and coverage-rate check
 scripts/jsonl_chat.py         # streaming JSONL reader: overview/chunk/search/context
@@ -228,7 +228,7 @@ examples/                     # fictional chats, ledger with context, coverage s
 
 - **Chronological reading over keyword jumping** — trajectories, not quotes.
 - **Ledger before report** — context is lossy, the ledger is not; it also documents what was *not* read.
-- **One shared analysis template** — it sets the five-section skeleton and voice; evidence decides the content, and empty quadrants stay empty (say so).
+- **Mode-specific report skeletons** — A/B use a shared five-section personal template; C uses a group skeleton (relationship structure, interaction patterns, four worlds) and does not impose individual quadrants or composite selves on a group. Evidence decides the content; empty sections stay empty (say so).
 - **Confirmation before reading, one set of definitions** — duplicate exports otherwise get counted twice, scope drifts, and "scanned" gets confused with "read".
 - **Context before evidence** — search hits can be quotes, irony or someone else's words; always read at least two messages on both sides (a whole day for conflict/relationship topics).
 - **Full coverage, not one-shot reading** — every message enters a model read block (multi-pass, overlapping context, a coverage ledger proves it); one-shot reading is not promised.

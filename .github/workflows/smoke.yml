@@ -46,6 +46,12 @@ jobs:
       - name: outline
         run: python scripts/corpus.py outline references/analysis-template.md --max 5
 
+      - name: group-chat skeleton is documented
+        run: |
+          grep -q "C 群聊专用骨架" references/modes.md
+          grep -q "四个世界中的关系结构与互动模式" SKILL.md
+          grep -q "C 群聊分析不使用本模板" references/analysis-template.md
+
       - name: context (quote verification)
         run: python scripts/corpus.py --budget 1500 context examples/样例语料.txt --line 5 --before 2 --after 2
 
