@@ -48,8 +48,8 @@ jobs:
 
       - name: group-chat skeleton is documented
         run: |
-          grep -q "C 群聊专用骨架" references/modes.md
-          grep -q "四个世界中的内容、关系结构与互动模式" SKILL.md
+          grep -q "C 群聊专用骨架（最终版" references/modes.md
+          grep -q "群基本盘 → 核心判断 → 关系与结构 → 互动与循环 → 四世界" SKILL.md
           grep -q "C 群聊分析不使用本模板" references/analysis-template.md
 
       - name: context (quote verification)
