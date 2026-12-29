@@ -58,7 +58,7 @@ The matrix view puts all four worlds, four basic selves and four composite selve
 
 The quadrants keep transforming into each other — repression (presented → shadow), denial (shadow → blind), internalising feedback (blind → presented), emergence (sleeping → presented), deepening repression (shadow → sleeping) and seven more directions. When the traffic is lopsided you get one of four patterns: over-extended presented self (people-pleasing, false self), inflated shadow (rumination, depressive direction), oversized blind self (constant conflict, low empathy), or a ruling sleeping self (driven by impulse, repeating mistakes).
 
-Full definitions — 12 transformations, four imbalances, field comparison table — in [`references/theory.md`](references/theory.md). The original theory workbook is kept at [`references/心智模型与交互框架.xlsx`](references/心智模型与交互框架.xlsx); the Markdown is a transcription and the workbook prevails.
+Full definitions — 12 transformations, four imbalances, field comparison table — in [`references/theory.md`](references/theory.md). The original theory workbook is kept at [`references/source/心智模型与交互框架.xlsx`](references/source/心智模型与交互框架.xlsx); the Markdown is a transcription and the workbook prevails.
 
 ---
 
@@ -208,12 +208,11 @@ SKILL.md                      # the skill file agents read
 CHANGELOG.md                  # release history
 assets/                       # two model diagrams used by the README
 references/theory.md          # four worlds, four basic selves, four composite selves, 12 transformations
-references/心智模型与交互框架.xlsx # original theory workbook (model frame / self / world)
-references/theory-source.txt  # plain-text extraction of the workbook
+references/source/心智模型与交互框架.xlsx # original theory workbook (model frame / self / world)
 references/scope-confirmation.md # confirmation card + definition template
 references/full-coverage.md   # multi-pass full coverage, coverage ledger, context rules
 references/modes.md           # three modes: self / other / group (interaction)
-references/reading-protocol.md# capacity, chronological passes, ledger, anti-patterns
+references/reading-protocol.md # capacity, chronological passes, ledger, anti-patterns
 references/example-structures.md # two historical layouts (optional, not prescribed)
 scripts/corpus.py             # scan / chunk / sample / search / context / stats / outline
 scripts/coverage.py           # coverage ledger and coverage-rate check

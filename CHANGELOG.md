@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.3.2 — 2026-12-29
+
+### Changed
+
+- 原始理论工作簿归档到 `references/source/心智模型与交互框架.xlsx`；所有文档路径已同步。
+- 删除 `references/theory-source.txt`：它是工作簿的机械文本转储，信息已由 `references/theory.md` 与原始 xlsx 完整保留，不必再存一份。
+- `references/theory.md` 顶部去掉本机绝对路径，只保留仓库内的来源路径与读取日期。
+
 ## v0.3.1 — 2026-12-29
 
 ### Changed

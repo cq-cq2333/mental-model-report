@@ -47,7 +47,7 @@ description: "心智模型分析（展示我/盲点我/阴影我/沉睡我，自
 
 ### 2. 读理论
 
-`references/theory.md` 是按原文工作簿《心智模型与交互框架.xlsx》整理的读本（四世界 / 四基础我 / 四复合我 / 六组转化 / 四种失衡 / 场域 / 场域互动模式）。原文快照在 `references/心智模型与交互框架.xlsx`（纯文本 `references/theory-source.txt`）；有出入时**以原文表为准**。
+`references/theory.md` 是按原文工作簿《心智模型与交互框架.xlsx》整理的读本（四世界 / 四基础我 / 四复合我 / 六组转化 / 四种失衡 / 场域 / 场域互动模式）。原文快照在 `references/source/心智模型与交互框架.xlsx`；有出入时**以原文表为准**。
 
 - 写报告前读一次，用它的术语，不要凭记忆造词。
 - 理论是**坐标系**，不是评分表：不是每个象限都必须填满，也不是每个对象都要套完整框架。
@@ -122,8 +122,7 @@ description: "心智模型分析（展示我/盲点我/阴影我/沉睡我，自
 | 文件 | 用途 |
 |---|---|
 | `references/theory.md` | 据原文整理的模型定义与全部六组转化/场域表（写前必读） |
-| `references/心智模型与交互框架.xlsx` | **理论原文工作簿**（模型框架 / 自身 / 世界 三张表，含原图） |
-| `references/theory-source.txt` | 原文工作簿的全文文本提取（便于核对） |
+| `references/source/心智模型与交互框架.xlsx` | **理论原文工作簿**（模型框架 / 自身 / 世界 三张表，含原图） |
 | `references/modes.md` | 三种模式（自我 / 他人 / 群聊）具体做法 |
 | `references/scope-confirmation.md` | **分析前确认卡 + 统一口径模板** |
 | `references/full-coverage.md` | **全覆盖多轮读、覆盖台账、上下文取证** |
