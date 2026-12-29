@@ -15,7 +15,7 @@
 
 **1. 材料太大，读不完。** 一份三个月的私聊动辄几万行、几十万 token，整份塞进上下文就没了分析空间。这个 skill 把「读」拆成：按时间顺序分轮推进 + 每轮把证据落成台账，上下文可以丢，台账不能丢。
 
-**2. 报告别套模板。** 只给理论坐标系和质量线（证据可溯、不贴诊断标签、数据不足就说不足），不为报告预设章节。最有解释力的象限是哪个，报告就从哪个长出来。
+**2. 报告按统一分析模板。** 使用 `references/analysis-template.md`（来自你提供的《分析模板.docx》）：数据来源说明 → 四象限图谱 → 四个复合我的动力学 → 失衡诊断与动力学 → 场域互动 → 成长路径。模板定骨架，每个判断仍必须回到证据。
 
 **3. 先确认，默认全覆盖。** 分析前先确认文件类型和范围；默认按消息切块、多轮读完并记覆盖台账，100% 才算全覆盖。每条引文回看上下文，不把搜索命中或抽样说成通读。
 
@@ -84,7 +84,7 @@
 
 ## 它是什么 / 不是什么
 
-**是**：一套读料协议（`references/reading-protocol.md`）+ 分析前确认/统一口径（`references/scope-confirmation.md`）+ 全覆盖读法与覆盖台账（`references/full-coverage.md`）+ 一个模型定义（`references/theory.md`）+ 零依赖脚本（`corpus.py`、`coverage.py`、`jsonl_chat.py`、`docx2txt.py`）+ 一份写作质量线。
+**是**：一套读料协议（`references/reading-protocol.md`）+ 分析前确认/统一口径（`references/scope-confirmation.md`）+ 全覆盖读法与覆盖台账（`references/full-coverage.md`）+ 一个模型定义（`references/theory.md`）+ 一份分析模板（`references/analysis-template.md`）+ 零依赖脚本（`corpus.py`、`coverage.py`、`jsonl_chat.py`、`docx2txt.py`）+ 一份写作质量线。
 
 **不是**：心理诊断工具。不输出人格障碍判断，不替代专业心理咨询。分析他人材料前应取得知情同意。
 
@@ -147,10 +147,11 @@ python scripts/jsonl_chat.py context 全部消息.jsonl --seq 450338 --before 10
 # 5. 全覆盖校验：--require-full 通过才写「全覆盖」
 python scripts/coverage.py check 覆盖台账.csv --total 240 --require-full
 
-# 6. 写报告（结构自定）并附数据边界：实际覆盖率、没读什么、最弱象限
+# 6. 按 references/analysis-template.md 写报告（数据来源 → 一至五节）
+#    末尾附数据边界：实际覆盖率、没读什么、最弱象限
 ```
 
-台账字段、切块和上下文硬规则见 [`references/full-coverage.md`](references/full-coverage.md)；确认卡与统一口径见 [`references/scope-confirmation.md`](references/scope-confirmation.md)。
+台账字段、切块和上下文硬规则见 [`references/full-coverage.md`](references/full-coverage.md)；确认卡与统一口径见 [`references/scope-confirmation.md`](references/scope-confirmation.md)；报告的必用骨架见 [`references/analysis-template.md`](references/analysis-template.md)。
 
 ---
 
@@ -188,7 +189,7 @@ python scripts/coverage.py check 覆盖台账.csv --total 240 --require-full
   ↓
 上下文取证：引文前后各 2 条起；冲突/关系读整天；search 命中必须回看
   ↓
-coverage.py --require-full 通过（100%）→ 按象限归档 → 找张力 → 定失衡 → 写报告
+coverage.py --require-full 通过（100%）→ 按 analysis-template 的五节分析并写报告 → 校验
 ```
 
 **台账是唯一的记忆**：写盘之后允许忘掉原文；没进台账的证据不许进报告。**没有 100% 覆盖，只能写实际覆盖率，不能写「通读 / 全覆盖」。**
@@ -219,13 +220,14 @@ coverage.py --require-full 通过（100%）→ 按象限归档 → 找张力 →
 ├─ assets/                     # 两张模型图（README 引用）
 ├─ references/
 │  ├─ theory.md                # 按原文整理的模型定义：四世界 / 四基础我 / 四复合我 / 12 条转化
-│  ├─ source/
-│  │  └─ 心智模型与交互框架.xlsx # 理论原文工作簿（模型框架 / 自身 / 世界）
+│  ├─ analysis-template.md     # 分析模板（必读）：五节结构 + 语言风格
 │  ├─ scope-confirmation.md    # 分析前确认卡 + 统一口径模板
 │  ├─ full-coverage.md         # 全覆盖多轮读、覆盖台账、上下文取证
 │  ├─ modes.md                 # 三种模式：自我 / 他人 / 群聊（互动关系）
 │  ├─ reading-protocol.md      # 读料协议：容量表、时序推进、台账、反模式
-│  └─ example-structures.md    # 两种历史版式（仅供参考，不是规定）
+│  └─ source/
+│     ├─ 心智模型与交互框架.xlsx # 理论原文工作簿（模型框架 / 自身 / 世界）
+│     └─ 分析模板.docx          # 分析模板原文
 ├─ scripts/
 │  ├─ corpus.py                # 扫描 / 分块 / 抽样 / 检索 / context / 统计
 │  ├─ coverage.py              # 全覆盖覆盖台账 / 覆盖率校验
@@ -235,8 +237,7 @@ coverage.py --require-full 通过（100%）→ 按象限归档 → 找张力 →
    ├─ 样例语料.txt              # 虚构私聊，用来试跑
    ├─ 群聊样例.txt              # 虚构群聊，用来试跑 network / stats
    ├─ 证据台账_样例.md          # 带「上下文」「证据等级」列的台账样例
-   ├─ 覆盖台账_样例.csv         # coverage.py 用的两段全覆盖示例
-   └─ 分析节选.md               # 报告片段的语气与密度
+   └─ 覆盖台账_样例.csv         # coverage.py 用的两段全覆盖示例
 ```
 
 ---
@@ -247,7 +248,7 @@ coverage.py --require-full 通过（100%）→ 按象限归档 → 找张力 →
 
 **为什么先写台账再写报告？** 上下文会丢，台账不会。台账同时也是"数据边界"的证据：哪一段没读、哪个象限没证据，一目了然。
 
-**为什么不给报告模板？** 模板会让人把材料硬塞进章节。只保留质量线，让结构从材料里长出来。
+**为什么用统一的《分析模板.docx》？** 它给一份可比较、可复现的骨架与语言风格：数据来源 → 四象限图谱 → 复合我动力学 → 失衡与循环 → 场域 → 成长路径。模板只定位置，不替材料下结论；没有证据的象限/小节要写「证据不足」或「数据中未发现明显信号」。
 
 **为什么要先确认、要统一口径？** 同一批消息常有 TXT/JSONL 多份导出；口径不先钉死，就会重复计数、范围漂移、把「全量统计」说成「读过」。确认单是分析范围的合同，口径表是全篇数字的唯一来源。
 
@@ -259,7 +260,7 @@ coverage.py --require-full 通过（100%）→ 按象限归档 → 找张力 →
 
 ## 示例
 
-见 `examples/`。样例语料是虚构的，可直接用来跑通流程；`群聊样例.txt` 用来试 `network`（谁会看到 老王↔小林 的互动占了五成以上）；`证据台账_样例.md` 展示带上下文的证据表，`覆盖台账_样例.csv` 可直接校验：
+见 `examples/`。样例语料是虚构的，可直接用来跑通流程；`群聊样例.txt` 用来试 `network`（谁会看到 老王↔小林 的互动占了五成以上）；`证据台账_样例.md` 展示带上下文的证据表，`覆盖台账_样例.csv` 可直接校验。分析模板本身在 [`references/analysis-template.md`](references/analysis-template.md)，原文在 `references/source/分析模板.docx`：
 
 ```bash
 python scripts/coverage.py check examples/覆盖台账_样例.csv --total 24 --require-full

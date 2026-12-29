@@ -13,7 +13,7 @@
 
 **1. The material is too big to read.** Three months of private chat is tens of thousands of lines and hundreds of thousands of tokens. Dump it into context once and there is no room left to think. This skill splits reading into *chronological passes*, each ending with the evidence written to a ledger on disk. Context can be lost; the ledger cannot.
 
-**2. Reports should not be poured into a template.** The skill ships the theory and a quality bar (traceable evidence, no diagnostic labels, say "insufficient data" when it is), not a chapter list. Whichever quadrant explains most, the report grows from there.
+**2. Reports follow one shared analysis template.** Use `references/analysis-template.md` (from 分析模板.docx): data source → four-quadrant map → four composite selves → imbalance and loop → field interactions → growth paths. The template sets the skeleton; every claim still has to return to evidence.
 
 **3. Confirm first, read to full coverage.** Confirm the file type and scope before analysis. By default, split into message blocks, read every block over multiple passes, and record coverage — only 100% counts as full coverage. Every quote is checked against its surrounding messages; a search hit or a sample is never called a full read.
 
@@ -82,7 +82,7 @@ Details, including role signatures, dyad analysis and privacy handling: [`refere
 
 ## What it is / is not
 
-**Is**: a reading protocol (`references/reading-protocol.md`), a pre-analysis confirmation and definitions step (`references/scope-confirmation.md`), a full-coverage method and coverage ledger (`references/full-coverage.md`), a model definition (`references/theory.md`), dependency-free scripts (`corpus.py`, `coverage.py`, `jsonl_chat.py`, `docx2txt.py`), and a writing quality bar.
+**Is**: a reading protocol (`references/reading-protocol.md`), a pre-analysis confirmation and definitions step (`references/scope-confirmation.md`), a full-coverage method and coverage ledger (`references/full-coverage.md`), a model definition (`references/theory.md`), a required analysis template (`references/analysis-template.md`), dependency-free scripts (`corpus.py`, `coverage.py`, `jsonl_chat.py`, `docx2txt.py`), and a writing quality bar.
 
 **Is not**: a diagnostic tool. It never emits personality-disorder labels and does not replace a clinician. Get consent before analysing someone else's messages.
 
@@ -141,11 +141,11 @@ python scripts/jsonl_chat.py context 全部消息.jsonl --seq 450338 --before 10
 # 5. refuse to say "full coverage" until this passes
 python scripts/coverage.py check 覆盖台账.csv --total 240 --require-full
 
-# 6. write the report (your structure) and add the data-boundary section
-#    (actual coverage, what was not read, weakest quadrant)
+# 6. write the report following references/analysis-template.md (data source → sections 1–5)
+#    and append the data-boundary section (actual coverage, what was not read, weakest quadrant)
 ```
 
-Fields, block planning and the context rules: [`references/full-coverage.md`](references/full-coverage.md); confirmation card and definitions: [`references/scope-confirmation.md`](references/scope-confirmation.md).
+Fields, block planning and the context rules: [`references/full-coverage.md`](references/full-coverage.md); confirmation card and definitions: [`references/scope-confirmation.md`](references/scope-confirmation.md); the required report skeleton: [`references/analysis-template.md`](references/analysis-template.md).
 
 ---
 
@@ -209,16 +209,17 @@ CHANGELOG.md                  # release history
 assets/                       # two model diagrams used by the README
 references/theory.md          # four worlds, four basic selves, four composite selves, 12 transformations
 references/source/心智模型与交互框架.xlsx # original theory workbook (model frame / self / world)
+references/analysis-template.md # required template: five sections + voice
+references/source/分析模板.docx # original analysis template
 references/scope-confirmation.md # confirmation card + definition template
 references/full-coverage.md   # multi-pass full coverage, coverage ledger, context rules
 references/modes.md           # three modes: self / other / group (interaction)
 references/reading-protocol.md # capacity, chronological passes, ledger, anti-patterns
-references/example-structures.md # two historical layouts (optional, not prescribed)
 scripts/corpus.py             # scan / chunk / sample / search / context / stats / outline
 scripts/coverage.py           # coverage ledger and coverage-rate check
 scripts/jsonl_chat.py         # streaming JSONL reader: overview/chunk/search/context
 scripts/docx2txt.py           # docx -> markdown
-examples/                     # fictional chats, ledger with context, coverage sample, excerpt
+examples/                     # fictional chats, ledger with context, coverage sample
 ```
 
 ---
@@ -227,7 +228,7 @@ examples/                     # fictional chats, ledger with context, coverage s
 
 - **Chronological reading over keyword jumping** — trajectories, not quotes.
 - **Ledger before report** — context is lossy, the ledger is not; it also documents what was *not* read.
-- **No report template** — templates make people stuff material into chapters.
+- **One shared analysis template** — it sets the five-section skeleton and voice; evidence decides the content, and empty quadrants stay empty (say so).
 - **Confirmation before reading, one set of definitions** — duplicate exports otherwise get counted twice, scope drifts, and "scanned" gets confused with "read".
 - **Context before evidence** — search hits can be quotes, irony or someone else's words; always read at least two messages on both sides (a whole day for conflict/relationship topics).
 - **Full coverage, not one-shot reading** — every message enters a model read block (multi-pass, overlapping context, a coverage ledger proves it); one-shot reading is not promised.

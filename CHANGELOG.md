@@ -1,5 +1,23 @@
 # Changelog
 
+## v0.4.0 — 2026-12-29
+
+### Added
+
+- **统一分析模板**：新增 `references/analysis-template.md`（`references/source/分析模板.docx` 的文字版，原文来自用户提供的《分析模板.docx》）。
+- 模板固定报告骨架：数据来源说明 → 一、四象限图谱 → 二、四个复合我的动力学 → 三、失衡诊断与动力学 → 四、场域互动模式深度分析 → 五、成长路径与整合建议。
+- SKILL 第 6 步改为「按分析模板分析」：Q1–Q4 的「本质概括 + 具体表现点 + `> *洞察句*`」、四复合我按 自我 → 漠我 → 他我 → 暗我、6–10 步循环、2–3 个成长方向；报告末尾另附本 skill 要求的「数据边界」。
+- smoke workflow 增加分析模板 DOCX 的转换校验。
+
+### Removed
+
+- 删除旧版 `references/example-structures.md`（两种历史版式）与 `examples/分析节选.md`，避免和新模板冲突。
+
+### Changed
+
+- README 中英文版、SKILL 资源表、modes 的输出顺序说明全部改指向 `analysis-template.md`。
+- 明确模板中的「角色设定」「括号提示」「附录」是给分析者的指令，不照抄进报告；「失衡诊断 / 风险等级」是描述性分类，不是临床诊断。
+
 ## v0.3.2 — 2026-12-29
 
 ### Changed

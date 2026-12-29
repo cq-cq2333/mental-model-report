@@ -44,7 +44,7 @@ jobs:
           python scripts/corpus.py network examples/群聊样例.txt --top 6
 
       - name: outline
-        run: python scripts/corpus.py outline examples/分析节选.md --max 5
+        run: python scripts/corpus.py outline references/analysis-template.md --max 5
 
       - name: context (quote verification)
         run: python scripts/corpus.py --budget 1500 context examples/样例语料.txt --line 5 --before 2 --after 2
@@ -106,3 +106,10 @@ jobs:
           python scripts/docx2txt.py fixture.docx --stdout | tee out.md
           grep -q "样例段落" out.md
           grep -q "原句引用" out.md
+
+      - name: analysis template is intact
+        run: |
+          python scripts/docx2txt.py references/source/分析模板.docx --stdout > template.md
+          grep -q "四象限图谱" template.md
+          grep -q "四个复合我的动力学" template.md
+          grep -q "场域互动模式深度分析" template.md
