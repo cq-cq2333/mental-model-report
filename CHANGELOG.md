@@ -1,5 +1,26 @@
 # Changelog
 
+## v0.6.0 — 2027-01-01
+
+### Added
+
+- **互动 HTML 报告成为默认交付**：A/B/C 以及个人组件报告默认同时生成 Markdown 底稿与同名、单文件、自包含、可离线的 `.html`。
+  - 新增 [`references/html-report.md`](references/html-report.md)：页面结构、证据弹窗与编号内嵌、图表/切换/读值、A/B/C 页面重点、响应式、隐私与验收清单。
+  - 新增 [`scripts/html_audit.py`](scripts/html_audit.py)：不依赖第三方包的静态审计，检查自包含资源、占位符、标题/主区/目录、响应式 CSS、证据按钮与 `#evidence-data` 对应、弹窗前后条、重复 id 等。
+  - 新增虚构样例 [`examples/互动报告样例.html`](examples/互动报告样例.html)：四象限切换、证据弹窗与上下条、目录高亮、回到顶部、移动端适配与边界提示。
+
+### Changed
+
+- `SKILL.md`：工作流第 7 步改为“报告、HTML 与校验”；新增默认双交付、HTML 构建与审计要求；使用手册、最短路径和资源表加入 `html-report.md` / `html_audit.py` / 样例。
+- `references/scope-confirmation.md`：确认卡和 `分析口径.md` 模板新增交付格式；默认写明“Markdown + 单文件互动 HTML”，用户明确不要 HTML 时才省略。
+- `references/analysis-template.md`、`references/modes.md`：补充 A/B 与 C 模式的 HTML 交付重点与默认双交付规则；C 群级仍不写四象限/复合我。
+- 中英文 README 增加“报告默认互动 HTML”的说明、构建与静态审计命令、目录条目；smoke workflow 增加样例 HTML 审计与文档契约检查。
+
+### Notes
+
+- HTML 是阅读层，不新增事实或诊断；若补写新的分析判断（例如锐评层），必须同步写回 Markdown；所有图表数据与引文须能回到台账/统计。
+- 该功能沿用此前实际交付的交互形态：离线单文件、暖纸/墨色编辑部风格、可点证据编号、原生 `<dialog>`、响应式与可访问性检查。
+
 ## v0.5.0 — 2026-12-30
 
 ### Changed

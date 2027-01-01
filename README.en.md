@@ -9,13 +9,15 @@
 
 ---
 
-## Three problems it solves
+## Four problems it solves
 
 **1. The material is too big to read.** Three months of private chat is tens of thousands of lines and hundreds of thousands of tokens. Dump it into context once and there is no room left to think. This skill splits reading into *chronological passes*, each ending with the evidence written to a ledger on disk. Context can be lost; the ledger cannot.
 
 **2. The report skeleton depends on the mode.** **A/B individual analysis** uses `references/analysis-template.md` (from 分析模板.docx, revised against the theory workbook): data source → four-quadrant map → four composite selves → imbalance and loop → field interactions → growth paths. **C group analysis** uses the dedicated group skeleton in `references/modes.md` (final version): group basics → core judgment → relationship and structure (roles, dyads and structural evolution folded in) → interaction and loops (P1–P7 defined once) → four worlds (each with content, pattern deformation, position changes and limits) → data boundary; it does not apply the individual four-quadrant/composite-self/imbalance framework to a group, and does not add growth paths by default. The template sets the skeleton; every claim still has to return to evidence.
 
 **3. Confirm first, read to full coverage.** Confirm the file type and scope before analysis. By default, split into message blocks, read every block over multiple passes, and record coverage — only 100% counts as full coverage. Every quote is checked against its surrounding messages; a search hit or a sample is never called a full read.
+
+**4. Reports are read as interactive HTML by default.** Each report ships as a canonical Markdown source plus a self-contained, offline interactive HTML page: an editorial hero, sticky contents with active-section highlighting, quadrant/composite switching, group charts and relationship network, pattern and four-world panels, clickable evidence dialogs, responsive layout, and the data boundary. It is not Markdown dumped into a page, and the interface never replaces evidence. See [`references/html-report.md`](references/html-report.md) and open [`examples/互动报告样例.html`](examples/互动报告样例.html) for a fictional example.
 
 ---
 
@@ -143,6 +145,10 @@ python scripts/coverage.py check 覆盖台账.csv --total 240 --require-full
 
 # 6. write the report by mode: A/B → references/analysis-template.md; C group → the C group skeleton in references/modes.md
 #    and append the data-boundary section (actual coverage, what was not read, weakest quadrant for A/B / weakest field or evidence face for C)
+
+# 7. generate the interactive HTML per references/html-report.md, using a _html_build/ builder
+#    output a same-stem .html: single-file, self-contained, offline; never hand-edit the final HTML
+python scripts/html_audit.py 产出/分析_alex_2026-01-01.html
 ```
 
 Fields, block planning and the context rules: [`references/full-coverage.md`](references/full-coverage.md); confirmation card and definitions: [`references/scope-confirmation.md`](references/scope-confirmation.md); A/B skeleton: [`references/analysis-template.md`](references/analysis-template.md); C group skeleton: [`references/modes.md`](references/modes.md).
@@ -164,6 +170,7 @@ Fields, block planning and the context rules: [`references/full-coverage.md`](re
 | `coverage.py` | full-coverage ledger and check (init/add/mark/next/check) |
 | `jsonl_chat.py` | structured chat JSONL: overview/chunk/search/context/seq |
 | `docx2txt.py` | docx → markdown, merged-cell tables handled |
+| `html_audit.py` | static audit for the interactive HTML: self-contained resources, TOC, evidence dialog, responsive CSS, placeholders |
 
 Every command shares an output budget (8000 chars by default) and truncates with a hint on how to continue. Keep each output just below the host's truncation threshold (DSH clips around 8192 chars); a 1M-token context still does not let you fit the whole corpus at once.
 
@@ -178,6 +185,7 @@ inventory only (scan / overview)
   → default full coverage: message blocks → read → stage state + contextual evidence → 覆盖台账
   → context check: at least 2 messages before/after; whole day for conflict/relationship; search hits must be re-read
   → coverage.py --require-full passes (100%) → classify quadrants → find the tension → name the imbalance → write
+  → build the single-file interactive HTML (evidence dialog, charts/switching, responsive) → content + HTML audit
 ```
 
 Chronological on purpose: the thing this framework explains best is *change* — how the presented self drifts, how the shadow accumulates, how the same loop repeats. Jumping around by keyword yields quotable lines, not a trajectory.
@@ -210,6 +218,7 @@ assets/                       # two model diagrams used by the README
 references/theory.md          # four worlds, four basic selves, four composite selves, 12 transformations
 references/source/心智模型与交互框架.xlsx # original theory workbook (model frame / self / world)
 references/analysis-template.md # A/B template: five sections + voice (not for C groups)
+references/html-report.md      # default interactive-HTML contract: page, charts, evidence dialog, responsive, QA
 references/source/分析模板.docx # revised template (v0.4.1)
 references/source/分析模板_原始.docx # original analysis template
 references/scope-confirmation.md # confirmation card + definition template
@@ -219,7 +228,8 @@ scripts/corpus.py             # scan / chunk / sample / search / context / stats
 scripts/coverage.py           # coverage ledger and coverage-rate check
 scripts/jsonl_chat.py         # streaming JSONL reader: overview/chunk/search/context
 scripts/docx2txt.py           # docx -> markdown
-examples/                     # fictional chats, ledger with context, coverage sample
+scripts/html_audit.py         # static audit for the interactive HTML report
+examples/                     # fictional chats, ledger with context, coverage sample, interactive HTML sample
 ```
 
 ---
@@ -232,6 +242,7 @@ examples/                     # fictional chats, ledger with context, coverage s
 - **Confirmation before reading, one set of definitions** — duplicate exports otherwise get counted twice, scope drifts, and "scanned" gets confused with "read".
 - **Context before evidence** — search hits can be quotes, irony or someone else's words; always read at least two messages on both sides (a whole day for conflict/relationship topics).
 - **Full coverage, not one-shot reading** — every message enters a model read block (multi-pass, overlapping context, a coverage ledger proves it); one-shot reading is not promised.
+- **HTML by default, as a reading layer** — long reports are easier to navigate as a single-file interactive page; the Markdown source remains canonical, charts rest on checked data, and every citation returns to the ledger. The page must stay self-contained, offline and within the same evidence/diagnosis limits.
 
 ---
 

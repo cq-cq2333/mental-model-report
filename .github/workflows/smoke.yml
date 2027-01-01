@@ -52,6 +52,18 @@ jobs:
           grep -q "群基本盘 → 核心判断 → 关系与结构 → 互动与循环 → 四世界" SKILL.md
           grep -q "C 群聊分析不使用本模板" references/analysis-template.md
 
+      - name: interactive HTML delivery is documented
+        run: |
+          grep -q "互动 HTML 报告（默认交付）" references/html-report.md
+          grep -q "默认双交付" SKILL.md
+          grep -q "Markdown + 单文件互动 HTML" references/scope-confirmation.md
+          grep -q "互动 HTML 报告成为默认交付" CHANGELOG.md
+
+      - name: interactive HTML example passes static audit
+        run: |
+          python -m py_compile scripts/html_audit.py
+          python scripts/html_audit.py examples/互动报告样例.html
+
       - name: context (quote verification)
         run: python scripts/corpus.py --budget 1500 context examples/样例语料.txt --line 5 --before 2 --after 2
 

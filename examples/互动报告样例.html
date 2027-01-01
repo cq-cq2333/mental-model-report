@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="心智模型分析 skill 的互动 HTML 报告样例；人物、引文与证据编号均为虚构演示数据。">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f2ebdf">
+<title>互动 HTML 报告样例 · 四象限与证据回查</title>
+<style>
+  :root {
+    --paper: #f2ebdf;
+    --paper-deep: #e9decf;
+    --card: #fbf8f1;
+    --card-strong: #fffdf8;
+    --ink: #1d2a2d;
+    --ink-soft: #405052;
+    --muted: #6d7876;
+    --line: rgba(29, 42, 45, 0.13);
+    --line-strong: rgba(29, 42, 45, 0.24);
+    --accent: #bf5b34;
+    --accent-deep: #8d3f23;
+    --q1: #f3dfd3;
+    --q2: #dcebe8;
+    --q3: #eadff0;
+    --q4: #dde8f4;
+    --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", STSong, SimSun, serif;
+    --sans: Inter, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    --mono: "JetBrains Mono", SFMono-Regular, Consolas, "Liberation Mono", monospace;
+    --max: 1120px;
+    --pad: clamp(18px, 4vw, 34px);
+    --shadow: 0 18px 50px rgba(48, 35, 22, 0.08);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse 42% 38% at 8% 0%, rgba(255, 253, 248, 0.95), transparent 70%),
+      radial-gradient(ellipse 48% 48% at 96% 18%, rgba(220, 193, 159, 0.3), transparent 70%),
+      var(--paper);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  button { font: inherit; }
+  button:focus-visible, a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  [hidden] { display: none !important; }
+  .wrap { width: min(100%, var(--max)); margin-inline: auto; padding-inline: var(--pad); }
+  .skip {
+    position: fixed;
+    top: -50px;
+    left: 18px;
+    z-index: 80;
+    padding: 8px 14px;
+    border-radius: 0 0 10px 10px;
+    color: #fff9ef;
+    background: var(--ink);
+    text-decoration: none;
+  }
+  .skip:focus { top: 0; }
+  .progress {
+    position: fixed;
+    inset: 0 auto auto 0;
+    z-index: 90;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), #dd996e);
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid rgba(29, 42, 45, 0.08);
+    background: rgba(243, 238, 228, 0.9);
+    backdrop-filter: blur(12px);
+  }
+  .topbar-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 24px;
+    width: min(100%, var(--max));
+    margin-inline: auto;
+    padding: 10px var(--pad);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: #fff7e9;
+    background: var(--ink);
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 800;
+  }
+  .brand strong {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    line-height: 1.2;
+  }
+  .brand small {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 9px;
+    line-height: 1.3;
+  }
+  .toc { display: flex; flex-wrap: wrap; gap: 4px; }
+  .toc a {
+    padding: 8px 13px;
+    border-radius: 999px;
+    color: var(--ink-soft);
+    font-size: 12px;
+    line-height: 1.4;
+    text-decoration: none;
+  }
+  .toc a:hover, .toc a.is-active {
+    color: #fff8ed;
+    background: var(--ink);
+  }
+
+  .hero { position: relative; overflow: hidden; }
+  .hero::after {
+    content: "";
+    position: absolute;
+    top: -270px;
+    right: -170px;
+    z-index: -1;
+    width: 560px;
+    height: 560px;
+    border: 1px solid rgba(29, 42, 45, 0.08);
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 52px rgba(255, 251, 244, 0.28),
+      0 0 0 53px rgba(29, 42, 45, 0.05),
+      0 0 0 126px rgba(255, 251, 244, 0.14);
+  }
+  .hero-inner {
+    width: min(100%, var(--max));
+    margin-inline: auto;
+    padding: clamp(58px, 9vw, 110px) var(--pad) clamp(46px, 6vw, 78px);
+  }
+  .kicker, .eyebrow {
+    margin: 0;
+    color: var(--accent-deep);
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    max-width: 820px;
+    margin: 18px 0 14px;
+    font-family: var(--serif);
+    font-size: clamp(42px, 6.5vw, 84px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.045em;
+  }
+  .hero h1 span { display: block; color: var(--accent); font-size: 0.56em; margin-top: 10px; letter-spacing: -0.03em; }
+  .hero-lead {
+    max-width: 720px;
+    margin: 22px 0 0;
+    font-family: var(--serif);
+    font-size: clamp(21px, 2.8vw, 33px);
+    font-weight: 650;
+    line-height: 1.55;
+    letter-spacing: -0.02em;
+  }
+  .hero-lead strong { color: var(--accent-deep); }
+  .hero-copy {
+    max-width: 650px;
+    margin: 15px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px 20px;
+    margin-top: 22px;
+    color: var(--ink-soft);
+    font-size: 11px;
+  }
+  .meta span { display: inline-flex; align-items: center; gap: 7px; }
+  .meta i { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+  .sample-note {
+    display: flex;
+    gap: 9px;
+    align-items: flex-start;
+    max-width: 690px;
+    margin-top: 22px;
+    padding-top: 13px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+  }
+  .sample-note b {
+    flex: none;
+    display: inline-grid;
+    place-items: center;
+    width: 19px;
+    height: 19px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    color: var(--accent-deep);
+    font-family: Georgia, serif;
+    font-size: 12px;
+  }
+
+  .section { padding: clamp(44px, 6vw, 78px) 0; }
+  .section--tint {
+    border-block: 1px solid rgba(29, 42, 45, 0.06);
+    background: rgba(250, 245, 236, 0.5);
+  }
+  .section-head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 14px 18px;
+    align-items: start;
+    margin-bottom: 26px;
+  }
+  .section-no {
+    color: var(--accent);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 500;
+    line-height: 0.95;
+  }
+  .section-title {
+    margin: 4px 0 8px;
+    font-family: var(--serif);
+    font-size: clamp(28px, 3.4vw, 44px);
+    font-weight: 780;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+  .section-lead {
+    max-width: 760px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.85;
+  }
+  .section-lead strong { color: var(--ink); }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .card {
+    padding: clamp(18px, 2.2vw, 26px);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: rgba(251, 248, 241, 0.74);
+    box-shadow: 0 8px 24px rgba(48, 35, 22, 0.035);
+  }
+  .card-kicker {
+    margin: 0;
+    color: var(--accent-deep);
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+  .card h3 {
+    margin: 8px 0 6px;
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.35;
+  }
+  .card p { margin: 0; color: var(--ink-soft); font-size: 12.5px; }
+
+  .atlas {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.95fr);
+    gap: 14px;
+    align-items: start;
+  }
+  .panel {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: var(--card);
+    box-shadow: var(--shadow);
+  }
+  .map-panel { padding: clamp(16px, 2.2vw, 25px); }
+  .panel-heading {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px 14px;
+  }
+  .panel-heading h3 { margin: 0; font-family: var(--serif); font-size: 22px; }
+  .panel-heading span { color: var(--muted); font-size: 10px; }
+  .axis-line {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 5px 16px;
+    margin: 12px 0 14px;
+    padding: 8px 11px;
+    border: 1px dashed var(--line-strong);
+    border-radius: 9px;
+    color: var(--muted);
+    font-size: 9.5px;
+  }
+  .axis-line strong { color: var(--ink-soft); }
+  .field-map {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) 48px;
+    grid-template-rows: 44px minmax(0, 1fr) 44px;
+    gap: 6px;
+  }
+  .edge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    color: var(--ink-soft);
+    background: rgba(255, 253, 248, 0.62);
+    text-align: center;
+  }
+  .edge strong { font-family: var(--serif); font-size: 18px; }
+  .edge small { color: var(--muted); font-size: 8px; line-height: 1.4; }
+  .edge-top { grid-column: 2; grid-row: 1; }
+  .edge-bottom { grid-column: 2; grid-row: 3; }
+  .edge-left { grid-column: 1; grid-row: 2; flex-direction: column; }
+  .edge-right { grid-column: 3; grid-row: 2; flex-direction: column; }
+  .plane {
+    position: relative;
+    grid-column: 2;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 7px;
+    min-height: 346px;
+  }
+  .plane::before, .plane::after {
+    content: "";
+    position: absolute;
+    z-index: 5;
+    background: rgba(29, 42, 45, 0.22);
+    pointer-events: none;
+  }
+  .plane::before { top: 0; bottom: 0; left: 50%; width: 1px; }
+  .plane::after { left: 0; right: 0; top: 50%; height: 1px; }
+  .quad {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-width: 0;
+    padding: 12px;
+    border: 1.5px solid transparent;
+    border-radius: 15px;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+  }
+  .quad:hover { transform: translateY(-2px); border-color: var(--line-strong); }
+  .q1 { background: var(--q1); }
+  .q2 { background: var(--q2); }
+  .q3 { background: var(--q3); }
+  .q4 { background: var(--q4); }
+  .quad.is-active {
+    border-color: var(--ink);
+    box-shadow: 0 0 0 2px rgba(29, 42, 45, 0.1) inset, 0 10px 20px rgba(29, 42, 45, 0.08);
+  }
+  .quad-code { color: var(--accent-deep); font-family: var(--mono); font-size: 10px; font-weight: 700; }
+  .q2 .quad-code { color: #286b61; }
+  .q3 .quad-code { color: #6b4a7d; }
+  .q4 .quad-code { color: #325d87; }
+  .quad-name { font-family: var(--serif); font-size: 24px; font-weight: 800; line-height: 1.2; }
+  .quad-essence { color: var(--ink-soft); font-size: 11px; line-height: 1.55; }
+  .map-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 16px;
+    margin-top: 14px;
+    color: var(--muted);
+    font-size: 9.5px;
+  }
+  .map-foot strong { color: var(--ink-soft); }
+
+  .detail-panel {
+    position: sticky;
+    top: 84px;
+    padding: clamp(18px, 2.4vw, 28px);
+  }
+  .detail-item { animation: fade-in 0.2s ease both; }
+  .detail-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+  .detail-kicker { color: var(--accent-deep); font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+  .badge { display: inline-flex; padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); background: rgba(255, 253, 248, 0.7); font-size: 9.5px; white-space: nowrap; }
+  .detail-title { margin: 12px 0 3px; font-family: var(--serif); font-size: clamp(32px, 4vw, 48px); line-height: 1.2; letter-spacing: -0.035em; }
+  .detail-sub { margin: 0; color: var(--muted); font-size: 11px; }
+  .detail-text { margin-top: 14px; color: var(--ink-soft); font-size: 12.5px; line-height: 1.95; }
+  .detail-text p { margin: 0 0 10px; }
+  .detail-text strong { color: var(--ink); }
+  .insight {
+    margin: 16px 0 0;
+    padding: 13px 15px;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 12px 12px 0;
+    color: var(--ink);
+    background: rgba(191, 91, 52, 0.07);
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 650;
+    line-height: 1.65;
+  }
+  .ev {
+    display: inline-flex;
+    align-items: center;
+    margin: 0 1px;
+    padding: 1px 6px 2px;
+    border: 1px solid rgba(29, 42, 45, 0.15);
+    border-radius: 999px;
+    color: #4c5c5c;
+    background: rgba(255, 253, 247, 0.82);
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 600;
+    line-height: 1.55;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: transform 0.15s ease, border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+  }
+  .ev:hover { transform: translateY(-1px); border-color: var(--accent); color: var(--accent-deep); background: #fff8ef; }
+  .composite-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .composite {
+    padding: 11px 12px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: rgba(255, 253, 248, 0.62);
+  }
+  .composite strong { display: block; font-family: var(--serif); font-size: 17px; }
+  .composite span { color: var(--muted); font-size: 9px; line-height: 1.55; }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+  table { width: 100%; min-width: 660px; border-collapse: collapse; font-size: 12px; }
+  th, td { padding: 12px 16px; border-bottom: 1px solid var(--line); text-align: left; }
+  thead th { color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: 0.04em; background: rgba(241, 234, 223, 0.55); }
+  tbody th { font-family: var(--serif); font-size: 18px; }
+  tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+  .strength { display: inline-flex; padding: 3px 9px; border: 1px solid; border-radius: 999px; font-size: 10px; }
+  .s-strong { color: #25675b; border-color: rgba(37, 103, 91, 0.22); background: rgba(55, 133, 118, 0.1); }
+  .s-mid { color: #866332; border-color: rgba(134, 99, 50, 0.22); background: rgba(180, 137, 74, 0.1); }
+  .s-weak { color: #78557f; border-color: rgba(120, 85, 127, 0.22); background: rgba(134, 97, 143, 0.1); }
+
+  .boundary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .boundary-card {
+    padding: clamp(18px, 2.2vw, 25px);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: rgba(251, 248, 241, 0.68);
+  }
+  .boundary-card h3 { margin: 7px 0 9px; font-family: var(--serif); font-size: 22px; }
+  .boundary-card p { margin: 0 0 9px; color: var(--ink-soft); font-size: 12px; }
+  .boundary-card p:last-child { margin-bottom: 0; }
+  .boundary-card strong { color: var(--ink); }
+
+  .footer { padding: 28px 0 38px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10px; }
+  .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 24px; }
+  .footer strong { color: var(--ink-soft); }
+  .footer a { color: var(--accent-deep); }
+  .to-top {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 40;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    color: var(--ink);
+    background: rgba(255, 252, 246, 0.94);
+    box-shadow: 0 8px 24px rgba(48, 35, 22, 0.12);
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(6px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .to-top.is-visible { opacity: 1; pointer-events: auto; transform: none; }
+
+  .modal {
+    width: min(92vw, 650px);
+    max-height: 88vh;
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: 20px;
+    color: var(--ink);
+    background: var(--card-strong);
+    box-shadow: 0 34px 100px rgba(20, 24, 22, 0.3);
+  }
+  .modal::backdrop { background: rgba(21, 28, 28, 0.58); backdrop-filter: blur(3px); }
+  .modal-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 22px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .modal-kicker { color: var(--accent-deep); font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: 0.12em; }
+  .modal-title { margin: 4px 0 0; font-family: var(--serif); font-size: 27px; line-height: 1.25; }
+  .modal-close {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--ink-soft);
+    background: transparent;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .modal-body { padding: 18px 22px 16px; overflow-y: auto; }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--line);
+  }
+  .meta-item { min-width: 0; padding: 10px 12px; background: var(--card); }
+  .meta-item span { display: block; color: var(--muted); font-size: 9px; }
+  .meta-item strong { display: block; margin-top: 2px; font-size: 14px; line-height: 1.5; }
+  .meta-item small { display: block; margin-top: 2px; color: var(--muted); font-size: 9.5px; }
+  .quote-label { display: flex; justify-content: space-between; gap: 10px; margin: 17px 0 7px; color: var(--muted); font-size: 10px; }
+  .quote-label span { color: var(--accent-deep); font-weight: 700; }
+  .quote {
+    margin: 0;
+    padding: 14px 17px;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 12px 12px 0;
+    color: var(--ink);
+    background: var(--q1);
+    font-family: var(--serif);
+    font-size: 20px;
+    font-weight: 650;
+    line-height: 1.65;
+  }
+  .modal-note { margin: 12px 0 0; color: var(--muted); font-size: 10px; line-height: 1.65; }
+  .modal-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 22px 16px;
+    border-top: 1px solid var(--line);
+  }
+  .modal-foot > span { color: var(--muted); font-size: 10px; }
+  .ev-nav { display: flex; gap: 7px; }
+  .ev-nav button {
+    padding: 7px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--ink-soft);
+    background: var(--card);
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .ev-nav button:hover:not(:disabled) { border-color: var(--ink); color: var(--ink); }
+  .ev-nav button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  @keyframes fade-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+
+  @media (max-width: 900px) {
+    .atlas { grid-template-columns: 1fr; }
+    .detail-panel { position: static; }
+    .cards { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 700px) {
+    html { scroll-padding-top: 96px; }
+    .topbar-inner { padding-block: 8px; }
+    .brand small { display: none; }
+    .toc a { padding: 6px 10px; font-size: 11px; }
+    .hero h1 { font-size: clamp(37px, 11vw, 58px); }
+    .hero::after { right: -260px; }
+    .section-head { grid-template-columns: 1fr; gap: 4px; }
+    .section-no { font-size: 34px; }
+    .field-map {
+      grid-template-columns: 40px minmax(0, 1fr) 40px;
+      grid-template-rows: 40px minmax(0, 1fr) 40px;
+      gap: 5px;
+    }
+    .plane { min-height: 285px; }
+    .quad { padding: 9px 8px; }
+    .quad-name { font-size: 20px; }
+    .quad-essence { font-size: 10px; }
+    .edge strong { font-size: 15px; }
+    .edge small { display: none; }
+    .composite-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .boundary-grid { grid-template-columns: 1fr; }
+    .meta-grid { grid-template-columns: 1fr; }
+    .modal { width: 94vw; }
+    .modal-head, .modal-body, .modal-foot { padding-inline: 17px; }
+    .quote { font-size: 18px; }
+    .to-top { right: 12px; bottom: 12px; }
+  }
+  @media (max-width: 420px) {
+    .toc { gap: 2px; }
+    .toc a { padding: 5px 9px; }
+    .hero h1 { font-size: 38px; }
+    .quad-name { font-size: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+  }
+  @media print {
+    .topbar, .progress, .to-top, .modal { display: none !important; }
+    body { background: #fff; }
+    .detail-item[hidden] { display: block !important; }
+    .panel, .card, .boundary-card { box-shadow: none; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#top" aria-label="回到页首">
+      <span class="brand-mark" aria-hidden="true">样</span>
+      <span><strong>FIELD NOTES</strong><small>互动 HTML 报告样例</small></span>
+    </a>
+    <nav class="toc" aria-label="页面目录">
+      <a href="#overview">速览</a>
+      <a href="#quadrants">四象限</a>
+      <a href="#evidence">证据面</a>
+      <a href="#boundary">边界</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="hero-inner">
+    <p class="kicker">SAMPLE REPORT · B-MODE · INTERACTIVE HTML</p>
+    <h1>把一个人放回四象限<span>互动 HTML 报告样例</span></h1>
+    <p class="hero-lead">不是把字搬到网页上，而是让<strong>结构可见、证据可查、边界可读</strong>。</p>
+    <p class="hero-copy">这份页面用于演示心智模型分析 skill 的 HTML 交付形态：四象限切换、证据弹窗、目录高亮、响应式布局与数据边界。它不是任何真实人物的分析。</p>
+    <div class="meta">
+      <span><i></i>虚构人物：小岚</span>
+      <span><i></i>4 个基础我</span>
+      <span><i></i>4 个复合我</span>
+      <span><i></i>4 条演示证据</span>
+    </div>
+    <p class="sample-note"><b>!</b><span><strong style="color:var(--ink)">虚构样例：</strong>人物、引文、时间、数字与 G 编号均为演示数据；只用来展示结构、交互与隐私提醒，不构成临床诊断或真实心理判断。</span></p>
+  </div>
+</div>
+
+<noscript><div class="wrap" style="padding:14px 18px;border:1px solid var(--line);border-radius:12px;background:#fff5e8;color:var(--ink-soft);margin-bottom:20px;">当前浏览器禁用了 JavaScript：正文仍可阅读，但四象限切换与证据弹窗不可用。正式报告应保留静态可读内容。</div></noscript>
+
+<main id="main">
+  <section class="section" id="overview" aria-labelledby="overview-title">
+    <div class="wrap">
+      <header class="section-head">
+        <div class="section-no" aria-hidden="true">01</div>
+        <div>
+          <p class="eyebrow">First look / 先把话说明白</p>
+          <h2 class="section-title" id="overview-title">这是一份虚构的样例</h2>
+          <p class="section-lead">它的任务是展示<strong>报告如何被阅读</strong>，不是让你从三条引文里看穿谁。真实报告会在每一条判断旁保留证据、反证和强度。</p>
+        </div>
+      </header>
+      <div class="cards">
+        <article class="card">
+          <p class="card-kicker">READING LAYER</p>
+          <h3>网页不是装饰</h3>
+          <p>地图、切换、读值与弹窗只服务于同一件事：让结构、证据和限制更容易被看见。</p>
+        </article>
+        <article class="card">
+          <p class="card-kicker">EVIDENCE LAYER</p>
+          <h3>编号必须能回去</h3>
+          <p>每个 <button class="ev" type="button" data-ev="G1-E02">G1-E02</button> 都能打开原话、说话人、时间与等级；没有来源的判断不进报告。</p>
+        </article>
+        <article class="card">
+          <p class="card-kicker">BOUNDARY LAYER</p>
+          <h3>弱证据不装成定论</h3>
+          <p>证据强度只是材料充分度，不是人格分数。四象限越往下，通常越应保留假设语气。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="quadrants" aria-labelledby="quadrants-title">
+    <div class="wrap">
+      <header class="section-head">
+        <div class="section-no" aria-hidden="true">02</div>
+        <div>
+          <p class="eyebrow">Field map / 基础我 × 复合我</p>
+          <h2 class="section-title" id="quadrants-title">四象限与四条边</h2>
+          <p class="section-lead">点击四个象限查看定义与证据。四个基础我由两条轴划分；四条边是相邻基础我的合成，不是新的人格类型。</p>
+        </div>
+      </header>
+
+      <div class="atlas">
+        <section class="panel map-panel" aria-label="四象限示意图">
+          <div class="panel-heading">
+            <h3>基础我 × 复合我</h3>
+            <span id="mapHint">当前：Q1 展示我</span>
+          </div>
+          <div class="axis-line">
+            <span><strong>横轴</strong> 主观世界（高意识） ←→ 混沌世界（低意识）</span>
+            <span><strong>纵轴</strong> 现实世界（高存在） ↑↓ 影子世界（低存在）</span>
+          </div>
+          <div class="field-map">
+            <div class="edge edge-top"><small>↑ 现实世界</small><strong>他我</strong></div>
+            <div class="edge edge-left"><small>← 主观世界</small><strong>自我</strong></div>
+            <div class="plane" role="group" aria-label="四个基础我">
+              <button class="quad q1 is-active" type="button" data-item="q1" aria-pressed="true">
+                <span class="quad-code">Q1</span><span class="quad-name">展示我</span><span class="quad-essence">表征 · 镜中我<br>把可靠做成公开角色</span>
+              </button>
+              <button class="quad q2" type="button" data-item="q2" aria-pressed="false">
+                <span class="quad-code">Q2</span><span class="quad-name">盲点我</span><span class="quad-essence">本能 · 忽视面<br>把靠近变成解决问题</span>
+              </button>
+              <button class="quad q3" type="button" data-item="q3" aria-pressed="false">
+                <span class="quad-code">Q3</span><span class="quad-name">阴影我</span><span class="quad-essence">本征 · 隐匿面<br>怕成为别人的负担</span>
+              </button>
+              <button class="quad q4" type="button" data-item="q4" aria-pressed="false">
+                <span class="quad-code">Q4</span><span class="quad-name">沉睡我</span><span class="quad-essence">象征 · 未知我<br>证据不足，暂不展开</span>
+              </button>
+            </div>
+            <div class="edge edge-right"><small>混沌世界 →</small><strong>漠我</strong></div>
+            <div class="edge edge-bottom"><small>↓ 影子世界</small><strong>暗我</strong></div>
+          </div>
+          <div class="map-foot">
+            <span><strong>象限</strong> ＝ 基础我</span>
+            <span><strong>边</strong> ＝ 相邻两个基础我合成的复合我</span>
+          </div>
+        </section>
+
+        <aside class="panel detail-panel" aria-label="四象限详情">
+          <div class="detail-item" data-item="q1">
+            <div class="detail-top"><span class="detail-kicker">基础我 · Q1</span><span class="badge">证据强度 · 中</span></div>
+            <h3 class="detail-title">展示我</h3>
+            <p class="detail-sub">表征 · 镜中我 ｜ 自我 ∩ 他我</p>
+            <div class="detail-text">
+              <p><strong>被看见的那一面：</strong>她在群聊里通常先给方案、先让气氛稳定。原话里，她把“可靠”说成一种不让别人担心的方式 <button class="ev" type="button" data-ev="G1-E01">G1-E01</button>。</p>
+              <p>这里只描述群内可观察到的表层角色；它不等于她的全部自我。</p>
+            </div>
+            <p class="insight">“展示我”不是假面具，而是一个已经被关系反复确认的版本。</p>
+          </div>
+          <div class="detail-item" data-item="q2" hidden>
+            <div class="detail-top"><span class="detail-kicker">基础我 · Q2</span><span class="badge">证据强度 · 中</span></div>
+            <h3 class="detail-title">盲点我</h3>
+            <p class="detail-sub">本能 · 忽视面 ｜ 他我 ∩ 漠我</p>
+            <div class="detail-text">
+              <p><strong>自动化的帮助：</strong>当别人表达难过，她会很快进入解决方案模式 <button class="ev" type="button" data-ev="G1-E02">G1-E02</button>。这既是能力，也可能让对方感到自己的感受被跳过。</p>
+              <p><strong>推断边界：</strong>群聊只能说明这个模式可见，不能证明她在所有关系里都如此。</p>
+            </div>
+            <p class="insight">她可能以为自己在减轻别人的负担，却偶尔没有听见那句“你先陪我待一会儿”。</p>
+          </div>
+          <div class="detail-item" data-item="q3" hidden>
+            <div class="detail-top"><span class="detail-kicker">基础我 · Q3</span><span class="badge">证据强度 · 弱</span></div>
+            <h3 class="detail-title">阴影我</h3>
+            <p class="detail-sub">本征 · 隐匿面 ｜ 自我 ∩ 暗我</p>
+            <div class="detail-text">
+              <p><strong>不愿成为负担：</strong>她偶尔说希望别人也问一句自己怎么样 <button class="ev" type="button" data-ev="G1-E03">G1-E03</button>，随后很快把话题转回别人，也会用“算了，还是别麻烦别人了”把需要收回去 <button class="ev" type="button" data-ev="G1-E04">G1-E04</button>。这更像一种可公开的裂缝，而不是深层诊断。</p>
+              <p>这类表达只在特定时刻出现，强度应保持低或中。</p>
+            </div>
+            <p class="insight">她把“被照顾”放到了别人的优先队列里，却很少把自己的需要放进正文。</p>
+          </div>
+          <div class="detail-item" data-item="q4" hidden>
+            <div class="detail-top"><span class="detail-kicker">基础我 · Q4</span><span class="badge">证据强度 · 弱</span></div>
+            <h3 class="detail-title">沉睡我</h3>
+            <p class="detail-sub">象征 · 未知我 ｜ 暗我 ∩ 漠我</p>
+            <div class="detail-text">
+              <p><strong>证据不足：</strong>虚构样例没有梦境、象征或长期自述材料，Q4 保持空白。空白不是缺陷，它是证据边界的一部分。</p>
+              <p>不把沉默强行解释成“内在小孩”，也不把空白写成结论。</p>
+            </div>
+            <p class="insight">看不见的地方，先不要用想象把它填满。</p>
+          </div>
+        </aside>
+      </div>
+
+      <div class="composite-strip" aria-label="四个复合我">
+        <div class="composite"><strong>他我</strong><span>展示我 + 盲点我<br>现实世界 · 归属需求</span></div>
+        <div class="composite"><strong>自我</strong><span>展示我 + 阴影我<br>主观世界 · 意义与同一性</span></div>
+        <div class="composite"><strong>暗我</strong><span>阴影我 + 沉睡我<br>影子世界 · 安全与防御</span></div>
+        <div class="composite"><strong>漠我</strong><span>盲点我 + 沉睡我<br>混沌世界 · 存在恐惧</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="evidence" aria-labelledby="evidence-title">
+    <div class="wrap">
+      <header class="section-head">
+        <div class="section-no" aria-hidden="true">03</div>
+        <div>
+          <p class="eyebrow">Evidence surface / 证据面</p>
+          <h2 class="section-title" id="evidence-title">证据强度不是心理强度</h2>
+          <p class="section-lead">这张表只回答“群聊里有多少证据撑住这一格”。<strong>“强”不等于更健康，“弱”也不等于更糟。</strong></p>
+        </div>
+      </header>
+      <div class="table-wrap" tabindex="0" aria-label="证据强度表，可横向滚动">
+        <table>
+          <thead><tr><th>成员</th><th>Q1 展示我</th><th>Q2 盲点我</th><th>Q3 阴影我</th><th>Q4 沉睡我</th><th>本页引用 / 台账可见</th></tr></thead>
+          <tbody>
+            <tr><th>小岚</th><td><span class="strength s-mid">中</span></td><td><span class="strength s-mid">中</span></td><td><span class="strength s-weak">弱</span></td><td><span class="strength s-weak">弱</span></td><td>4 / 4（虚构）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="section-lead" style="margin-top:14px;">点击任意 <button class="ev" type="button" data-ev="G1-E03">G1-E03</button> 可试验证据弹窗与上下条导航。真实报告需要把证据卡与台账逐条对上。</p>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="boundary" aria-labelledby="boundary-title">
+    <div class="wrap">
+      <header class="section-head">
+        <div class="section-no" aria-hidden="true">04</div>
+        <div>
+          <p class="eyebrow">Limits / Data boundary</p>
+          <h2 class="section-title" id="boundary-title">边界不是免责声明</h2>
+          <p class="section-lead">它说明这些词和页面可以被怎样使用。真实报告必须有正式源、范围、覆盖率、未读内容、最弱证据与非临床边界。</p>
+        </div>
+      </header>
+      <div class="boundary-grid">
+        <article class="boundary-card"><p class="eyebrow">Sample data</p><h3>本文是虚构样例</h3><p><strong>所有人物、引文、时间和编号均为演示。</strong>它不来自任何真实聊天记录，不可用于对任何人作判断。</p></article>
+        <article class="boundary-card"><p class="eyebrow">Interaction</p><h3>交互只负责呈现</h3><p>切换、弹窗、目录高亮不会改变结论；所有分析、证据与限制以分析底稿与口径表为准。</p></article>
+        <article class="boundary-card"><p class="eyebrow">Weakest surface</p><h3>Q4 留白，不强行填满</h3><p>没有梦境/长期象征材料时，沉睡我应保持“证据不足”。页面不为了四格好看而编故事。</p></article>
+        <article class="boundary-card"><p class="eyebrow">Privacy</p><h3>真实报告仍需最小化</h3><p>若是真实材料：仅内部使用，群昵称不等于匿名；不公开转发，不把分析当作诊断、招聘、交易或关系筛选依据。</p></article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span><strong>心智模型分析 · 互动 HTML 报告样例</strong> · 仅供演示 skill 的交付形态</span>
+    <span>虚构数据 · 非临床诊断 · <a href="#top">回到顶部 ↑</a></span>
+  </div>
+</footer>
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<dialog class="modal" id="modal" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <div class="modal-head">
+      <div>
+        <span class="modal-kicker">Evidence / 证据回查</span>
+        <h2 class="modal-title" id="modalTitle">证据</h2>
+      </div>
+      <button class="modal-close" id="modalClose" type="button" aria-label="关闭证据弹窗">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="meta-grid">
+        <div class="meta-item"><span>说话人 · 展示名</span><strong id="evSpeaker"></strong><small id="evHist" hidden></small></div>
+        <div class="meta-item"><span>时间</span><strong id="evTime"></strong></div>
+        <div class="meta-item"><span>证据编号 / 消息 idx</span><strong id="evId"></strong><small id="evIdx"></small></div>
+        <div class="meta-item"><span>等级</span><strong id="evGrade"></strong></div>
+      </div>
+      <div class="quote-label"><span>原话（逐字或可截断）</span><span>样例证据</span></div>
+      <blockquote class="quote" id="evQuote"></blockquote>
+      <p class="modal-note">此记录来自虚构样例集。真实报告应显示来自台账的完整原话、证据等级与可回查 idx；引文中的第一人称不改写。</p>
+    </div>
+    <div class="modal-foot">
+      <span id="evCount"></span>
+      <div class="ev-nav">
+        <button type="button" data-ev-prev>← 上一条</button>
+        <button type="button" data-ev-next>下一条 →</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script id="evidence-data" type="application/json">
+{
+  "G1-E01": {"speaker": "小岚", "time": "2026-01-03 21:10", "idx": "12", "quote": "先把事情做好，别人就不会担心我。", "grade": "原话"},
+  "G1-E02": {"speaker": "小岚", "time": "2026-01-05 20:42", "idx": "18", "quote": "他们难过的时候，我总想给一个方案。", "grade": "原话"},
+  "G1-E03": {"speaker": "小岚", "time": "2026-01-08 22:03", "idx": "25", "quote": "我也希望有人问一句，我今天怎么样。", "grade": "原话"},
+  "G1-E04": {"speaker": "小岚", "time": "2026-01-11 23:15", "idx": "31", "quote": "算了，还是别麻烦别人了。", "grade": "原话"}
+}
+</script>
+<script>
+(() => {
+  'use strict';
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const evidence = JSON.parse($('#evidence-data').textContent);
+  const evidenceIds = Object.keys(evidence).sort((a, b) => {
+    const [ga, ea] = a.match(/\d+/g).map(Number);
+    const [gb, eb] = b.match(/\d+/g).map(Number);
+    return ga - gb || ea - eb;
+  });
+
+  // Quadrant selector.
+  const quadButtons = $$('.quad');
+  const details = $$('.detail-item');
+  const hint = $('#mapHint');
+  const selectQuad = (item, focus = false) => {
+    const target = quadButtons.find((button) => button.dataset.item === item);
+    if (!target) return;
+    quadButtons.forEach((button) => {
+      const active = button.dataset.item === item;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-pressed', String(active));
+    });
+    details.forEach((detail) => { detail.hidden = detail.dataset.item !== item; });
+    if (hint) hint.textContent = `当前：${item.toUpperCase()} ${target.querySelector('.quad-name').textContent}`;
+    if (focus) target.focus({ preventScroll: true });
+  };
+  quadButtons.forEach((button) => {
+    button.addEventListener('click', () => selectQuad(button.dataset.item));
+    button.addEventListener('keydown', (event) => {
+      const keys = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
+      if (!keys.includes(event.key)) return;
+      event.preventDefault();
+      const index = quadButtons.indexOf(button);
+      let next = index;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (index + 1) % quadButtons.length;
+      if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (index - 1 + quadButtons.length) % quadButtons.length;
+      if (event.key === 'Home') next = 0;
+      if (event.key === 'End') next = quadButtons.length - 1;
+      selectQuad(quadButtons[next].dataset.item, true);
+    });
+  });
+
+  // Evidence dialog with previous/next navigation.
+  const modal = $('#modal');
+  const modalTitle = $('#modalTitle');
+  const modalClose = $('#modalClose');
+  const evSpeaker = $('#evSpeaker');
+  const evHist = $('#evHist');
+  const evTime = $('#evTime');
+  const evId = $('#evId');
+  const evIdx = $('#evIdx');
+  const evGrade = $('#evGrade');
+  const evQuote = $('#evQuote');
+  const evCount = $('#evCount');
+  const prevButton = $('[data-ev-prev]');
+  const nextButton = $('[data-ev-next]');
+  let lastFocus = null;
+  let currentId = null;
+
+  const closeEvidence = () => {
+    if (typeof modal.close === 'function') modal.close();
+    else modal.removeAttribute('open');
+  };
+
+  const renderEvidence = (id) => {
+    const item = evidence[id];
+    if (!item) return;
+    currentId = id;
+    const index = evidenceIds.indexOf(id);
+    modalTitle.textContent = `证据 ${id}`;
+    evSpeaker.textContent = item.speaker;
+    if (item.hist) {
+      evHist.textContent = `当时群名：${item.hist}`;
+      evHist.hidden = false;
+    } else {
+      evHist.hidden = true;
+    }
+    evTime.textContent = item.time;
+    evId.textContent = id;
+    evIdx.textContent = `idx：${item.idx}`;
+    evGrade.textContent = item.grade;
+    evQuote.textContent = String(item.quote || '').replace(/\s*⏎\s*/g, '\n');
+    evCount.textContent = `证据 ${index + 1} / ${evidenceIds.length} · 按编号顺序`;
+    prevButton.disabled = index <= 0;
+    nextButton.disabled = index >= evidenceIds.length - 1;
+    if (!modal.open) {
+      if (typeof modal.showModal === 'function') modal.showModal();
+      else modal.setAttribute('open', '');
+    }
+    modalClose.focus({ preventScroll: true });
+  };
+
+  document.addEventListener('click', (event) => {
+    const chip = event.target.closest('.ev');
+    if (chip) {
+      event.preventDefault();
+      lastFocus = chip;
+      renderEvidence(chip.dataset.ev);
+      return;
+    }
+    if (!modal.open) return;
+    if (event.target === modal) closeEvidence();
+    if (event.target.closest('[data-ev-prev]')) {
+      const i = evidenceIds.indexOf(currentId);
+      if (i > 0) renderEvidence(evidenceIds[i - 1]);
+    }
+    if (event.target.closest('[data-ev-next]')) {
+      const i = evidenceIds.indexOf(currentId);
+      if (i >= 0 && i < evidenceIds.length - 1) renderEvidence(evidenceIds[i + 1]);
+    }
+  });
+  modalClose.addEventListener('click', closeEvidence);
+  modal.addEventListener('close', () => {
+    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus({ preventScroll: true });
+  });
+
+  // Directory highlight, scroll progress and back-to-top.
+  const sections = $$('main section[id]');
+  const tocLinks = $$('.toc a[href^="#"]');
+  const progress = $('#progress');
+  const topButton = $('#toTop');
+  const updateChrome = () => {
+    const y = window.scrollY || document.documentElement.scrollTop;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = `${max > 0 ? Math.min(100, (y / max) * 100) : 0}%`;
+    topButton.classList.toggle('is-visible', y > 640);
+    let active = sections.length ? sections[0].id : '';
+    const probe = y + (window.innerWidth <= 700 ? 112 : 96);
+    sections.forEach((section) => {
+      if (section.offsetTop <= probe) active = section.id;
+    });
+    tocLinks.forEach((link) => {
+      const on = link.getAttribute('href') === `#${active}`;
+      link.classList.toggle('is-active', on);
+      if (on) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  topButton.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+  });
+  window.addEventListener('scroll', updateChrome, { passive: true });
+  window.addEventListener('resize', updateChrome, { passive: true });
+  updateChrome();
+})();
+</script>
+</body>
+</html>

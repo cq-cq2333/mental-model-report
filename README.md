@@ -11,13 +11,15 @@
 
 ---
 
-## 它解决三个具体问题
+## 它解决四个具体问题
 
 **1. 材料太大，读不完。** 一份三个月的私聊动辄几万行、几十万 token，整份塞进上下文就没了分析空间。这个 skill 把「读」拆成：按时间顺序分轮推进 + 每轮把证据落成台账，上下文可以丢，台账不能丢。
 
 **2. 报告骨架按模式。** **A/B 个人分析**使用 `references/analysis-template.md`（你提供的《分析模板.docx》，已按《心智模型与交互框架》原文校订）：数据来源说明 → 四象限图谱 → 四个复合我的动力学 → 失衡类型与动力学 → 场域互动 → 成长路径。**C 群聊分析**使用 `references/modes.md` 的群聊专用骨架（最终版）：群基本盘 → 核心判断 → 关系与结构（含角色、dyad、结构演变）→ 互动与循环（P1–P7 只定义一次）→ 四个世界（每节写内容、模式变形、位置变化、限制）→ 数据边界；不套用个人四象限/复合我/失衡类型，也不默认写成长方向。模板定骨架，每个判断仍必须回到证据。
 
 **3. 先确认，默认全覆盖。** 分析前先确认文件类型和范围；默认按消息切块、多轮读完并记覆盖台账，100% 才算全覆盖。每条引文回看上下文，不把搜索命中或抽样说成通读。
+
+**4. 报告默认以互动 HTML 阅读。** 同时交付可核对的 Markdown 底稿与单文件、可离线的互动 HTML：有结构的 hero、目录高亮、四象限/复合我切换、群聊图表与关系网络、模式与四世界切换、可点击的证据弹窗、响应式布局与数据边界。不是把 Markdown 倒进网页，也不是用花哨界面替代证据；具体规范见 [`references/html-report.md`](references/html-report.md)，可打开 [`examples/互动报告样例.html`](examples/互动报告样例.html) 试读。
 
 ---
 
@@ -149,9 +151,13 @@ python scripts/coverage.py check 覆盖台账.csv --total 240 --require-full
 
 # 6. 按模式写报告：A/B → references/analysis-template.md；C 群聊 → references/modes.md 的 C 群聊专用骨架
 #    末尾附数据边界：实际覆盖率、没读什么、最弱象限（C 写最弱场域/证据面）
+
+# 7. 生成互动 HTML：按 references/html-report.md 搭 _html_build/ 并用构建脚本注入模板
+#    输出同名 .html，单文件、自包含、可离线；不要手工改最终 HTML
+python scripts/html_audit.py 产出/分析_小林_2026-01-01.html
 ```
 
-台账字段、切块和上下文硬规则见 [`references/full-coverage.md`](references/full-coverage.md)；确认卡与统一口径见 [`references/scope-confirmation.md`](references/scope-confirmation.md)；A/B 骨架见 [`references/analysis-template.md`](references/analysis-template.md)，C 群聊骨架见 [`references/modes.md`](references/modes.md) 的 C 部分。
+台账字段、切块和上下文硬规则见 [`references/full-coverage.md`](references/full-coverage.md)；确认卡与统一口径见 [`references/scope-confirmation.md`](references/scope-confirmation.md)；A/B 骨架见 [`references/analysis-template.md`](references/analysis-template.md)，C 群聊骨架见 [`references/modes.md`](references/modes.md) 的 C 部分；HTML 页面契约、模式对应模块与验收见 [`references/html-report.md`](references/html-report.md)。
 
 ---
 
@@ -171,6 +177,7 @@ python scripts/coverage.py check 覆盖台账.csv --total 240 --require-full
 | `coverage.py` | 全覆盖台账与覆盖率校验（init/add/mark/next/check） | `coverage.py check 覆盖台账.csv --total 240 --require-full` |
 | `jsonl_chat.py` | 结构化聊天 JSONL：overview/chunk/search/context/seq | `jsonl_chat.py context 全部消息.jsonl --seq 123 --before 10 --after 10` |
 | `docx2txt.py` | docx → Markdown（含合并单元格表格） | `docx2txt.py 材料.docx` |
+| `html_audit.py` | 互动 HTML 静态验收：自包含、目录、证据弹窗、响应式、占位符 | `html_audit.py 报告.html` |
 
 所有命令共享输出预算（默认 8000 字符），超出自动截断并提示如何继续。材料是 docx 时先跑 `docx2txt.py`。工具输出必须略低于宿主的裁剪阈值（DSH 默认约 8192 字符）；1M 上下文不代表一次能塞下全部原文。
 
@@ -189,7 +196,9 @@ python scripts/coverage.py check 覆盖台账.csv --total 240 --require-full
   ↓
 上下文取证：引文前后各 2 条起；冲突/关系读整天；search 命中必须回看
   ↓
-coverage.py --require-full 通过（100%）→ A/B 按 analysis-template 五节 / C 按 modes.md C 骨架分析并写报告 → 校验
+coverage.py --require-full 通过（100%）→ A/B 按 analysis-template 五节 / C 按 modes.md C 骨架分析并写报告
+  ↓
+按 html-report.md 生成单文件互动 HTML（证据弹窗、图表/切换、响应式）→ 内容 + HTML 审计
 ```
 
 **台账是唯一的记忆**：写盘之后允许忘掉原文；没进台账的证据不许进报告。**没有 100% 覆盖，只能写实际覆盖率，不能写「通读 / 全覆盖」。**
@@ -223,6 +232,7 @@ coverage.py --require-full 通过（100%）→ A/B 按 analysis-template 五节 
 │  ├─ analysis-template.md     # A/B 个人分析模板（必读）：五节结构 + 语言风格；C 不套用
 │  ├─ scope-confirmation.md    # 分析前确认卡 + 统一口径模板
 │  ├─ full-coverage.md         # 全覆盖多轮读、覆盖台账、上下文取证
+│  ├─ html-report.md           # 互动 HTML 报告默认规范：页面、图表、证据弹窗、响应式与验收
 │  ├─ modes.md                 # 三种模式：自我 / 他人 / 群聊（互动关系）；C 内含群聊专用骨架
 │  └─ source/
 │     ├─ 心智模型与交互框架.xlsx # 理论原文工作簿（模型框架 / 自身 / 世界）
@@ -232,12 +242,14 @@ coverage.py --require-full 通过（100%）→ A/B 按 analysis-template 五节 
 │  ├─ corpus.py                # 扫描 / 分块 / 抽样 / 检索 / context / 统计
 │  ├─ coverage.py              # 全覆盖覆盖台账 / 覆盖率校验
 │  ├─ jsonl_chat.py            # JSONL 流式读取：overview/chunk/search/context
-│  └─ docx2txt.py              # docx → Markdown
+│  ├─ docx2txt.py              # docx → Markdown
+│  └─ html_audit.py            # 互动 HTML 静态验收
 └─ examples/
    ├─ 样例语料.txt              # 虚构私聊，用来试跑
    ├─ 群聊样例.txt              # 虚构群聊，用来试跑 network / stats
    ├─ 证据台账_样例.md          # 带「上下文」「证据等级」列的台账样例
-   └─ 覆盖台账_样例.csv         # coverage.py 用的两段全覆盖示例
+   ├─ 覆盖台账_样例.csv         # coverage.py 用的两段全覆盖示例
+   └─ 互动报告样例.html         # 虚构样例：四象限切换、证据弹窗、目录与响应式
 ```
 
 ---
@@ -256,14 +268,17 @@ coverage.py --require-full 通过（100%）→ A/B 按 analysis-template 五节 
 
 **为什么说「全覆盖」而不是「通读」？** 全覆盖 = 范围内每条消息至少进入过一次模型读取块，可以多轮、可重叠上下文，用覆盖台账证明；单次通读 = 一个窗口塞下全部原文，通常做不到，也不承诺。
 
+**为什么默认 HTML 而不是只看 Markdown？** 长报告里的结构、证据与边界光靠线性文本不容易扫读；互动 HTML 让四象限、关系网络、模式切换和证据回查可以按读者的路径展开。但 HTML 只是展示层：底稿仍是 Markdown，图表来自已核对的数据，每个引文都能回到台账，所有动效不得越过证据与诊断边界。自包含、离线、响应式是交付条件，不是附加装饰。
+
 ---
 
 ## 示例
 
-见 `examples/`。样例语料是虚构的，可直接用来跑通流程；`群聊样例.txt` 用来试 `network`（谁会看到 老王↔小林 的互动占了五成以上）；`证据台账_样例.md` 展示带上下文的证据表，`覆盖台账_样例.csv` 可直接校验。A/B 分析模板在 [`references/analysis-template.md`](references/analysis-template.md)（修订版 DOCX：`references/source/分析模板.docx`；原始版：`references/source/分析模板_原始.docx`）；C 群聊骨架在 [`references/modes.md`](references/modes.md)：
+见 `examples/`。样例语料是虚构的，可直接用来跑通流程；`群聊样例.txt` 用来试 `network`（谁会看到 老王↔小林 的互动占了五成以上）；`证据台账_样例.md` 展示带上下文的证据表，`覆盖台账_样例.csv` 可直接校验；`互动报告样例.html` 是虚构的互动网页样例，用浏览器打开可试四象限切换、证据弹窗、目录高亮和响应式。A/B 分析模板在 [`references/analysis-template.md`](references/analysis-template.md)（修订版 DOCX：`references/source/分析模板.docx`；原始版：`references/source/分析模板_原始.docx`）；C 群聊骨架在 [`references/modes.md`](references/modes.md)：
 
 ```bash
 python scripts/coverage.py check examples/覆盖台账_样例.csv --total 24 --require-full
+python scripts/html_audit.py examples/互动报告样例.html
 ```
 
 ---
